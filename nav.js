@@ -196,15 +196,16 @@
     }
     .sf-brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .sf-brand img { height: 20px; width: auto; filter: brightness(1.12); }
-    .sf-tagline { font-family: var(--font-body, 'Inter', sans-serif); font-size: 12.5px; color: rgba(255,255,255,0.45); }
+    .sf-tagline { font-family: var(--font-body, 'Inter', sans-serif); font-size: 12.5px; color: rgba(255,255,255,0.78); }
     .sf-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     .sf-links a {
       font-family: var(--font-body, 'Inter', sans-serif); font-size: 13px; font-weight: 500;
-      color: rgba(255,255,255,0.65); text-decoration: none; white-space: nowrap;
+      color: rgba(255,255,255,0.88); text-decoration: none; white-space: nowrap; transition: color 0.2s;
     }
-    .sf-links a:hover { color: #4169E1; }
+    .sf-links a:hover { color: #6f8ded; }
+    .sf-links a:focus-visible, .sf-social a:focus-visible { outline: 2px solid #8fa3e6; outline-offset: 3px; }
     .sf-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 340px; }
-    .sf-loop-label { font-family: var(--font-body, 'Inter', sans-serif); font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.7); white-space: nowrap; }
+    .sf-loop-label { font-family: var(--font-body, 'Inter', sans-serif); font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.9); white-space: nowrap; }
     .sf-form { display: flex; gap: 6px; }
     .sf-form input {
       width: 160px; padding: 8px 12px; background: #0c0d10; border: 1px solid rgba(255,255,255,0.15);
@@ -216,13 +217,13 @@
     }
     .sf-bottom {
       max-width: 1300px; margin: 20px auto 0; padding-top: 16px;
-      font-family: var(--font-body, 'Inter', sans-serif); font-size: 11px; color: rgba(255,255,255,0.3);
+      font-family: var(--font-body, 'Inter', sans-serif); font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.78);
     }
-    .sf-ai-disclosure { color: rgba(255,255,255,0.48); font-style: italic; }
-    .sf-social { display: flex; gap: 14px; align-items: center; margin: 14px auto 0; max-width: 1300px; padding-bottom: 4px; }
-    .sf-social a { display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
-    .sf-social a:hover { color: #4169E1; }
-    .sf-social svg { width: 18px; height: 18px; fill: currentColor; }
+    .sf-social { display: flex; gap: 4px; align-items: center; margin: 12px auto 0; max-width: 1300px; padding-bottom: 4px; }
+    .sf-social a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; color: #f5f7fc; text-decoration: none; transition: color 0.2s, filter 0.2s; }
+    .sf-social a:first-child { margin-left: -8px; }
+    .sf-social a:hover { color: #4169E1; filter: drop-shadow(0 0 7px rgba(65,105,225,0.55)); }
+    .sf-social svg { width: 20px; height: 20px; fill: currentColor; }
 
     @media (max-width: 900px) {
       .sf-grid { flex-direction: column; align-items: flex-start; gap: 22px; }
@@ -457,7 +458,7 @@
       '<a href="https://www.facebook.com/mindofyourownofficial" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>' +
       '<a href="https://www.tiktok.com/@mindofyourown" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>' +
     '</div>' +
-    '<div class="sf-bottom">&copy; 2026 Mind Of Your Own&reg;. Fairfield &amp; Co. LLC &nbsp;&middot;&nbsp; <span class="sf-ai-disclosure">AI-augmented imagery. Human-authored ideas.</span></div>' +
+    '<div class="sf-bottom">&copy; 2026 Mind Of Your Own&reg;. Fairfield &amp; Co. LLC</div>' +
     '</footer>' +
     '<div class="nl-overlay" id="nlOverlay">' +
       '<div class="nl-modal" id="nlModal" role="dialog" aria-modal="true" aria-labelledby="nlModalTitle">' +
