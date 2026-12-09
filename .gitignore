@@ -1,0 +1,9 @@
+# Private backups and internal development material: never committed, never deployed
+_archive/
+_private/
+_internal/
+docs-internal/
+.DS_Store
+.env
+.env.*
+dist/

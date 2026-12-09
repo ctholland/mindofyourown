@@ -8,8 +8,9 @@
     { label: 'Home', href: root + 'index.html' },
     { label: 'Consulting', href: '#', children: [
         { label: 'AI Consulting', href: root + 'ai-consulting.html' },
-        { label: 'Digital Nomad', href: root + 'digital-nomad.html' },
-        { label: 'Coaching + Conversation', href: root + 'coaching-conversation.html' }
+        { label: 'Digital Organization', href: root + 'digital-nomad.html' },
+        { label: 'Coaching + Conversation', href: root + 'coaching-conversation.html' },
+        { label: 'Working With MOYO', href: root + 'working-with-moyo.html' }
     ]},
     { label: 'Podcast', href: root + 'podcast.html' },
     { label: 'Interviews', href: root + 'index.html#work' },
@@ -337,6 +338,8 @@
       margin: 0 0 28px; line-height: 1.2;
     }
     .cm-sub { font-size: 14px; color: rgba(255,255,255,0.55); margin: -18px 0 24px; }
+    .cm-notice { font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.84); margin: -10px 0 22px; }
+    .cm-privacy { font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.78); margin: 8px 0 0; }
     .cm-form-inner { display: none; }
     .cm-form-inner.is-active { display: block; }
     .cm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
@@ -436,7 +439,6 @@
         '<div class="sf-links">' +
           '<a href="mailto:info@mindofyourown.com">Contact</a>' +
           '<a href="#" id="footerNewsletterLink">Newsletter</a>' +
-          '<a href="' + root + 'press.html">Press</a>' +
           '<a href="#" title="Not yet published">Privacy</a>' +
           '<a href="#" title="Not yet published">Terms</a>' +
         '</div>' +
@@ -472,6 +474,27 @@
 
   document.body.insertAdjacentHTML('beforeend', footerHTML);
 
+
+  // ── PERSON SCHEMA (SEO) ──────────────────────────────────
+  (function(){
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Christofer Holland",
+      "alternateName": ["Christopher Holland", "C.T. Holland", "CT Holland"],
+      "jobTitle": "AI Consultant, Workflow Strategist & Educator",
+      "url": "https://mindofyourown.com",
+      "sameAs": [
+        "https://www.youtube.com/@mindofyourown",
+        "https://www.instagram.com/mindofyourownofficial",
+        "https://www.facebook.com/mindofyourownofficial",
+        "https://www.tiktok.com/@mindofyourown"
+      ]
+    });
+    document.head.appendChild(s);
+  })();
   // ── METRICOOL TRACKER ───────────────────────────────────
   (function(){
     function loadScript(a){var b=document.getElementsByTagName('head')[0],c=document.createElement('script');c.type='text/javascript',c.src='https://tracker.metricool.com/resources/be.js',c.onreadystatechange=a,c.onload=a,b.appendChild(c)}
@@ -514,6 +537,17 @@
     return EMAIL_RE.test(email);
   }
 
+  // Honest outcome text from the subscribe function's `result`. Never claims a subscription
+  // that did not happen. Returns { joined: bool, html: string }.
+  function listOutcome(data) {
+    var r = data && data.result;
+    if (r === 'subscribed') return { joined: true, html: 'You&rsquo;re in. Welcome to Mind Of Your Own<sup>&reg;</sup>.' };
+    if (r === 'already_subscribed') return { joined: true, html: 'You&rsquo;re already on the list.' };
+    if (r === 'confirmation_sent') return { joined: true, html: 'Check your inbox. I sent a confirmation email, and you rejoin the list once you confirm it.' };
+    if (r === 'pending') return { joined: true, html: 'A confirmation email is already waiting in your inbox. Open it to finish joining.' };
+    return { joined: false, html: 'This address could not be added to the list. Email info@mindofyourown.com and I will sort it out.' };
+  }
+
   function submitEmail(email) {
     return fetch('/.netlify/functions/subscribe', {
       method: 'POST',
@@ -552,10 +586,17 @@
       sfSubmit.textContent = '...';
 
       submitEmail(email).then(function (result) {
-        if (result.ok) {
+        var sfOut = listOutcome(result.data);
+        if (result.ok && sfOut.joined) {
           var loopLabel = document.querySelector('.sf-loop-label');
           if (loopLabel) loopLabel.style.display = 'none';
-          sfForm.outerHTML = '<span class="sf-success">You\u2019re in. Welcome to Mind Of Your Own<sup>&reg;</sup>.</span>';
+          sfForm.outerHTML = '<span class="sf-success">' + sfOut.html + '</span>';
+        } else if (result.ok) {
+          sfSubmit.disabled = false;
+          sfEmail.disabled = false;
+          sfSubmit.textContent = originalLabel;
+          sfMessage.innerHTML = sfOut.html;
+          sfMessage.className = 'sf-form-message is-error';
         } else {
           sfSubmit.disabled = false;
           sfEmail.disabled = false;
@@ -662,11 +703,18 @@
       nlSubmit.textContent = '...';
 
       submitEmail(email).then(function (result) {
-        if (result.ok) {
+        var nlOut = listOutcome(result.data);
+        if (result.ok && nlOut.joined) {
           nlForm.style.display = 'none';
           if (nlPrivacy) nlPrivacy.style.display = 'none';
-          nlMessage.innerHTML = 'You\u2019re in. Welcome to Mind Of Your Own<sup>&reg;</sup>.';
+          nlMessage.innerHTML = nlOut.html;
           nlMessage.className = 'nl-modal-message is-success';
+        } else if (result.ok) {
+          nlSubmit.disabled = false;
+          nlEmail.disabled = false;
+          nlSubmit.textContent = originalLabel;
+          nlMessage.innerHTML = nlOut.html;
+          nlMessage.className = 'nl-modal-message is-error';
         } else {
           nlSubmit.disabled = false;
           nlEmail.disabled = false;
@@ -695,6 +743,7 @@
           '<div class="cm-accent-bar cm-accent-blue"></div>' +
           '<p class="cm-eyebrow">AI Consulting &mdash; Work With Me</p>' +
           '<h2 class="cm-hed">Let\u2019s talk AI.</h2>' +
+          '<p class="cm-notice">Request an introductory conversation. Please don\u2019t include confidential information, passwords, financial account details or sensitive business records in this form.</p>' +
           '<div class="cm-row">' +
             '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
             '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
@@ -706,6 +755,7 @@
             '</div>' +
           '</div>' +
           '<div class="cm-field"><label>What are you working on?</label><textarea name="message" rows="4" placeholder="Tell me what\u2019s going on. No need to be formal."></textarea></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
           '<button class="cm-submit" type="button" data-cm-submit>Send My Inquiry \u2192</button>' +
           '<div class="cm-status" role="status"></div>' +
         '</div>' +
@@ -736,6 +786,7 @@
             '</div>' +
           '</div>' +
           '<div class="cm-field"><label>Tell me about your situation</label><textarea name="message" rows="3" placeholder="What\u2019s the biggest pain point right now?"></textarea></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
           '<button class="cm-submit cm-submit-teal" type="button" data-cm-submit>Send My Inquiry \u2192</button>' +
           '<div class="cm-status" role="status"></div>' +
         '</div>' +
@@ -750,6 +801,7 @@
             '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
           '</div>' +
           '<div class="cm-field"><label>What\u2019s on your mind?</label><textarea name="message" rows="3" placeholder="No need to be formal."></textarea></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
           '<button class="cm-submit" type="button" data-cm-submit>Send \u2192</button>' +
           '<div class="cm-status" role="status"></div>' +
         '</div>' +
@@ -764,6 +816,7 @@
             '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
             '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
           '</div>' +
+          '<p class="cm-privacy">Submitting adds your name and email to the Mind Of Your Own&reg; mailing list (Mailchimp) so I can tell you when the book is available. You can unsubscribe at any time.</p>' +
           '<button class="cm-submit" type="button" data-cm-submit>Notify Me \u2192</button>' +
           '<div class="cm-status" role="status"></div>' +
         '</div>' +
@@ -785,6 +838,7 @@
             '</div>' +
           '</div>' +
           '<div class="cm-field"><label>What\u2019s bringing you here?</label><textarea name="message" rows="4" placeholder="No agenda required. Tell me what\u2019s on your mind, or leave this blank."></textarea></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
           '<button class="cm-submit" type="button" data-cm-submit>Send \u2192</button>' +
           '<div class="cm-status" role="status"></div>' +
         '</div>' +
@@ -800,7 +854,7 @@
 
   // Tag map
   var CM_TAGS = {
-    'ai-consulting': ['AI Consulting'],
+    'ai-consulting': ['AI Consulting Inquiry'],
     'digital-nomad': ['Digital Nomad'],
     'general':       ['General Inquiry'],
     'book':          ['Book Notification'],
@@ -859,6 +913,13 @@
     }
   });
 
+  // Shared reset: clears typed values only. Never touches the value attribute of
+  // radios/checkboxes (clearing those broke every later submit in the same page visit).
+  function cmResetForm(formEl) {
+    formEl.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(function(i) { i.value = ''; });
+    formEl.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function(i) { i.checked = false; });
+  }
+
   // Form submission handler
   document.querySelectorAll('.cm-form-inner').forEach(function(formEl) {
     var submitBtn = formEl.querySelector('[data-cm-submit]');
@@ -883,6 +944,59 @@
         return;
       }
 
+      // Inquiry forms with a consent checkbox: the inquiry is delivered through Netlify Forms;
+      // the newsletter list (Mailchimp) is joined only when the sender opts in.
+      var consentBox = formEl.querySelector('input[data-consent]');
+      if (consentBox) {
+        var optedIn = consentBox.checked;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending\u2026';
+        statusEl.textContent = '';
+        statusEl.className = 'cm-status';
+        var cRadios = [];
+        formEl.querySelectorAll('input[type="radio"]:checked').forEach(function(r) { cRadios.push(r.value); });
+        var cMessage = message;
+        if (cRadios.length) cMessage += '\n\nPlatform/Type: ' + cRadios.join(', ');
+        var cInterests = [];
+        formEl.querySelectorAll('input[type="checkbox"]:checked:not([data-consent])').forEach(function(cb) { cInterests.push(cb.value); });
+        if (cInterests.length) cMessage += '\nInterests: ' + cInterests.join(', ');
+        cMessage += '\nNewsletter opt-in: ' + (optedIn ? 'Yes' : 'No');
+        var cBody = 'form-name=' + encodeURIComponent(CM_FORM_NAMES[type] || 'general-inquiry') +
+          '&name=' + encodeURIComponent(name) +
+          '&email=' + encodeURIComponent(email) +
+          '&message=' + encodeURIComponent(cMessage);
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: cBody
+        })
+        .then(function(r) { if (!r.ok) { throw new Error('inquiry not delivered'); } })
+        .then(function() {
+          if (!optedIn) return null;
+          // Inquiry is already delivered. The list signup is separate: any failure here is reported honestly and never undoes the inquiry.
+          return fetch('/.netlify/functions/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, name: name, tags: (CM_TAGS[type] || []) })
+          }).then(function(r) { return r.json(); }).catch(function() { return { result: 'failed' }; });
+        })
+        .then(function(listData) {
+          cmResetForm(formEl);
+          var note = '';
+          if (optedIn) { var lo = listOutcome(listData); note = lo.joined ? ' ' + lo.html.replace(/<sup>.*?<\/sup>/g, '&reg;') : ' Your inquiry was sent, but the newsletter signup did not complete.'; }
+          statusEl.innerHTML = 'Got it &mdash; I&rsquo;ll be in touch soon.' + note;
+          statusEl.className = 'cm-status is-success';
+          submitBtn.textContent = 'Sent \u2713';
+        })
+        .catch(function() {
+          statusEl.textContent = 'Something went wrong. Email info@mindofyourown.com directly.';
+          statusEl.className = 'cm-status is-error';
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitBtn.getAttribute('data-original-text');
+        });
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending\u2026';
       statusEl.textContent = '';
@@ -898,7 +1012,7 @@
         radioVals.push(r.value);
       });
 
-      var tags = (CM_TAGS[type] || []).concat(extras);
+      var tags = (CM_TAGS[type] || []);
 
       // Build message with extras
       var fullMessage = message;
@@ -926,9 +1040,8 @@
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data.success) {
-          formEl.querySelectorAll('input:not([type="hidden"]), textarea').forEach(function(i) { i.value = ''; });
-          formEl.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function(i) { i.checked = false; });
-          statusEl.innerHTML = 'Got it \u2014 I\u2019ll be in touch soon.';
+          cmResetForm(formEl);
+          statusEl.innerHTML = listOutcome(data).html;
           statusEl.className = 'cm-status is-success';
           submitBtn.textContent = 'Sent \u2713';
         } else {
