@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Writing — Mind Of Your Own&reg;</title>
-<meta name="description" content="Essays and papers from C.T. Holland — organized across MOYO Core, Systems &amp; Democracy, and Questions &amp; Signal.">
+<link rel="canonical" href="https://mindofyourown.com/writing.html">
+<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mind Of Your Own">
+<meta name="description" content="Essays and papers from C.T. Holland on identity, institutions, and the systems shaping how people think, choose, and participate.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mindofyourown.com/writing.html">
 <meta property="og:title" content="Writing — Mind Of Your Own®">
@@ -27,7 +33,7 @@
   body { margin: 0; background: #000; color: #fff; font-family: var(--font-body); }
   .dotgrid { background-image: radial-gradient(rgba(140,150,190,0.28) 1px, transparent 1px); background-size: 26px 26px; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 48px; }
-  .label { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 2.5px; color: var(--blue); text-transform: uppercase; }
+  .label { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 2.5px; color: #6f8ded; text-transform: uppercase; }
 
   /* ── HERO ── */
   .hero { padding: 56px 0 40px; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -75,33 +81,35 @@
   }
   .article-card p { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.6); margin: 0 0 16px; }
   .article-foot { display: flex; justify-content: space-between; align-items: center; }
-  .article-date { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
-  .article-read { font-family: var(--font-label); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+  .article-date { font-family: var(--font-label); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+  .article-read { font-family: var(--font-label); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #6f8ded; }
 
   @media (max-width: 760px) {
     .wrap { padding: 0 24px; }
     .article-grid { grid-template-columns: 1fr; }
   }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 
-<main>
+<main id="main">
 
   <section class="hero dotgrid">
     <div class="wrap">
       <p class="label">Publications</p>
       <h1>Writing.</h1>
-      <p>Essays and papers on identity, institutions, and the systems shaping how people think, choose, and participate — organized across MOYO Core, Systems &amp; Democracy, and Questions &amp; Signal.</p>
+      <p>Essays and papers on identity, institutions, and the systems shaping how people think, choose, and participate.</p>
     </div>
   </section>
 
-  <section class="filters">
+  <!-- Shown by the script below once two or more lanes have published work. -->
+  <section class="filters" hidden>
     <div class="wrap" style="display:flex; gap:10px; flex-wrap:wrap;">
-      <button type="button" class="filter-chip is-active" data-lane="all">All Writing</button>
-      <button type="button" class="filter-chip" data-lane="core"><span class="dot"></span>MOYO Core</button>
-      <button type="button" class="filter-chip" data-lane="systems"><span class="dot"></span>Systems &amp; Democracy</button>
-      <button type="button" class="filter-chip" data-lane="questions"><span class="dot"></span>Questions &amp; Signal</button>
+      <button type="button" class="filter-chip is-active" aria-pressed="true" data-lane="all">All Writing</button>
+      <button type="button" class="filter-chip" aria-pressed="false" data-lane="core"><span class="dot"></span>MOYO Core</button>
+      <button type="button" class="filter-chip" aria-pressed="false" data-lane="systems"><span class="dot"></span>Systems &amp; Democracy</button>
+      <button type="button" class="filter-chip" aria-pressed="false" data-lane="questions"><span class="dot"></span>Questions &amp; Signal</button>
     </div>
   </section>
 
@@ -159,6 +167,7 @@
   function applyLaneFilter(lane) {
     document.querySelectorAll('.filter-chip').forEach(function (c) {
       c.classList.toggle('is-active', c.dataset.lane === lane);
+      c.setAttribute('aria-pressed', c.dataset.lane === lane ? 'true' : 'false');
     });
     document.querySelectorAll('.article-card').forEach(function (card) {
       card.style.display = (lane === 'all' || card.dataset.lane === lane) ? '' : 'none';
@@ -169,6 +178,15 @@
     chip.addEventListener('click', function () { applyLaneFilter(chip.dataset.lane); });
   });
 
+  // Offer only lanes that contain published work; hide the row when there is nothing to filter.
+  function laneHasWork(lane) { return !!document.querySelector('.article-card[data-lane="' + lane + '"]'); }
+  var liveLanes = 0;
+  document.querySelectorAll('.filter-chip:not([data-lane="all"])').forEach(function (chip) {
+    chip.hidden = !laneHasWork(chip.dataset.lane);
+    if (!chip.hidden) liveLanes++;
+  });
+  document.querySelector('.filters').hidden = liveLanes < 2;
+
   // Deep-link support: writing.html?lane=systems lands pre-filtered
   // (also accepts ?lane=systems-democracy / ?lane=democracy as aliases)
   var requestedLane = new URLSearchParams(window.location.search).get('lane');
@@ -176,7 +194,7 @@
   if (requestedLane) {
     requestedLane = laneAliases[requestedLane] || requestedLane;
     var validLanes = ['core', 'systems', 'questions'];
-    if (validLanes.indexOf(requestedLane) !== -1) applyLaneFilter(requestedLane);
+    if (validLanes.indexOf(requestedLane) !== -1 && laneHasWork(requestedLane)) applyLaneFilter(requestedLane);
   }
 </script>
 

@@ -13,9 +13,11 @@ The site is built with HTML, CSS and JavaScript and hosted on Netlify. Shared na
 | `ai-consulting.html` | Consulting services |
 | `working-with-moyo.html` | Working with the practice |
 | `digital-nomad.html` | Digital organization |
-| `coaching-conversation.html` | Coaching and booking |
+| `coaching.html` | Coaching and booking (`coaching-conversation.html` is the retired source; its URL redirects here) |
 | `book.html`, `guide.html`, `writing.html`, `writing-*.html` | Publications and writing |
 | `podcast.html` | Podcast |
+| `privacy.html`, `404.html` | Privacy notice and not-found page |
+| `images/web/` | Compressed WebP copies served by the pages; originals stay in `images/` |
 | `images/`, `writing/` | Website assets and published resources |
 | `netlify/functions/` | Server-side functions |
 | `build.sh`, `netlify.toml` | Build and deployment configuration |

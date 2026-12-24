@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Architecture of Interoperable Power &mdash; C.T. Holland | Mind Of Your Own&reg;</title>
+<link rel="canonical" href="https://mindofyourown.com/writing-architecture-of-interoperable-power.html">
+<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="The Architecture of Interoperable Power is a companion investigation into how institutional power can become functionally integrated without becoming openly centralized.">
 <meta name="author" content="C.T. Holland">
 <meta property="og:type" content="article">
@@ -24,7 +27,7 @@
   body { margin:0; background:#000; color:#fff; font-family:var(--font-body); }
   .wrap { max-width:var(--max); margin:0 auto; padding:0 32px; }
   .label { font-family:var(--font-label); font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; }
-  .back-link { display:inline-block; margin:40px 0 0; font-family:var(--font-label); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.45); text-decoration:none; }
+  .back-link { display:inline-block; margin:40px 0 0; font-family:var(--font-label); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.7); text-decoration:none; }
   .back-link:hover { color:#fff; }
   .paper-cover { margin:8px 0 8px; } .paper-cover img { width:100%; height:auto; display:block; border-radius:6px; border:1px solid rgba(255,255,255,.08); }
   .art-header { padding:24px 0 32px; border-bottom:1px solid rgba(255,255,255,.08); }
@@ -32,7 +35,7 @@
   .art-lane .dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
   .art-header h1 { font-family:var(--font-display); font-weight:700; font-size:clamp(28px,4.5vw,42px); line-height:1.15; margin:0 0 18px; }
   .art-dek { font-family:var(--font-display); font-style:italic; font-size:16px; line-height:1.5; color:rgba(255,255,255,.7); margin:0 0 20px; }
-  .art-meta { font-family:var(--font-label); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.4); margin:0; }
+  .art-meta { font-family:var(--font-label); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.65); margin:0; }
   .art-meta-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   .pdf-link { font-family:var(--font-label); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); text-decoration:none; border:1px solid rgba(62,205,196,.4); padding:7px 14px; border-radius:30px; display:inline-flex; align-items:center; gap:6px; transition:background .2s,color .2s; }
   .pdf-link:hover { background:var(--teal); color:#000; }
@@ -59,22 +62,24 @@
   .paper-fig.wide { width:min(1200px, calc(100vw - 40px)); position:relative; left:50%; transform:translateX(-50%); }
   .paper-fig.tall img { max-width:620px; }
   .sources { padding:8px 0 40px; border-top:1px solid rgba(255,255,255,.08); margin-top:8px; }
-  .sources h2 { font-family:var(--font-label); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.45); margin:32px 0 16px; }
+  .sources h2 { font-family:var(--font-label); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.7); margin:32px 0 16px; }
   .sources ol { margin:0; padding-left:26px; }
   .sources li { font-size:11.5px; line-height:1.7; color:rgba(255,255,255,.5); margin-bottom:10px; }
-  .sources li a { color:var(--cobalt); text-decoration:none; word-break:break-word; } .sources li a:hover { text-decoration:underline; }
+  .sources li a { color:var(--cobalt); text-decoration:underline; word-break:break-word; } .sources li a:hover { text-decoration:underline; }
   .art-bio { margin-top:8px; padding-top:28px; border-top:1px solid rgba(255,255,255,.08); font-size:13px; line-height:1.65; color:rgba(255,255,255,.5); padding-bottom:8px; }
   .art-bio p { margin:0 0 10px; }
   @media (max-width:600px) { .wrap { padding:0 22px; } .art-body { font-size:14.5px; } .paper-fig.wide { width:calc(100vw - 16px); } }
+  .art-bio a, main p a[download] { text-decoration: underline; }
+  .art-bio a[href^="mailto"] { text-decoration: underline !important; }
 </style>
 </head>
 <body>
 
-<main>
+<main id="main">
   <div class="wrap">
     <a href="writing.html" class="back-link">&larr; All Writing</a>
 
-    <figure class="paper-cover"><img src="images/interoperableart.png" width="1672" height="941" alt="Cover art: The Architecture of Interoperable Power, companion paper to The Data Center Disconnect and the Dystopian Debacle."></figure>
+    <figure class="paper-cover"><img src="images/web/interoperableart.webp" width="1672" height="941" alt="Cover art: The Architecture of Interoperable Power, companion paper to The Data Center Disconnect and the Dystopian Debacle."></figure>
 
     <header class="art-header">
       <div class="art-lane label"><span class="dot"></span>Systems &amp; Democracy</div>
@@ -396,8 +401,8 @@
 
     <div class="art-bio">
       <p>C.T. Holland | Mind Of Your Own&reg; | mindofyourown.com</p>
-      <p>Mind Of Your Own® is created by C.T. Holland and is a trademark of Fairfield and Company LLC.</p>
-      <p>The shared Evidence Backend (seven files plus README) supports both papers and is offered as one ZIP: <a href="writing/MOYO_Evidence_Backend_DCD_IOP.zip" style="color:var(--teal); text-decoration:none;" download>Download the Shared Evidence Backend ZIP</a>.</p>
+      <p>Mind Of Your Own® is created by C.T. Holland and is a trademark of Fairfield and Company, LLC.</p>
+      <p>The shared Evidence Backend (seven files plus README) supports both papers and is offered as one ZIP: <a href="writing/MOYO_Evidence_Backend_DCD_IOP.zip" style="color:var(--teal); text-decoration:underline;" download>Download the Shared Evidence Backend ZIP</a>.</p>
       <p>Press and research inquiries: <a href="mailto:ctholland@mindofyourown.com" style="color:var(--teal); text-decoration:none;">ctholland@mindofyourown.com</a></p>
     </div>
 

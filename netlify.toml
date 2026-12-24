@@ -4,6 +4,19 @@
   command = "sh build.sh"
   publish = "dist"
 
+# Coaching + Conversation became Coaching. Old links and bookmarks keep working.
+[[redirects]]
+  from = "/coaching-conversation"
+  to = "/coaching.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/coaching-conversation.html"
+  to = "/coaching.html"
+  status = 301
+  force = true
+
 # Second layer: if any of these paths ever reached the deploy, they still return 404.
 [[redirects]]
   from = "/_archive"

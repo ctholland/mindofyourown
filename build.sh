@@ -9,16 +9,20 @@ OUT="dist"
 rm -rf "./$OUT"
 mkdir -p "$OUT"
 
-# Pages: every root .html except internal design references
+# Pages: every root .html except internal design references and the retired
+# coaching-conversation.html (kept as source; its URL redirects to coaching.html).
 for f in *.html; do
   case "$f" in
-    MOYO-visual-system.html|thumbnail-mockup.html) continue ;;
+    MOYO-visual-system.html|thumbnail-mockup.html|coaching-conversation.html) continue ;;
   esac
   cp "$f" "$OUT/"
 done
 
 # Shared script
 cp nav.js "$OUT/"
+
+# Icons and search files
+cp favicon.png apple-touch-icon.png robots.txt sitemap.xml "$OUT/"
 
 # Public assets, copied with exclusions (nothing is deleted after the fact).
 # images/ source bundles (*.zip) stay out. writing/ is copied whole because its Evidence

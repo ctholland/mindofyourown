@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mind Of Your Own®</title>
+<link rel="canonical" href="https://mindofyourown.com/">
+<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mind Of Your Own">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 
     <meta name="description" content="Mind Of Your Own® is a framework, a body of work, and a growing platform exploring thought, identity, systems, AI, language, influence, and civic participation.">
@@ -58,7 +64,7 @@
             text-transform: uppercase;
         }
 
-        .label.accent { color: var(--primary-blue); }
+        .label.accent { color: #6f8ded; }
 
         /* ============ HERO — full-bleed, image-dominant ============ */
         .hero { position: relative; padding: 0; }
@@ -113,16 +119,21 @@
         .module-photo { width: 100%; aspect-ratio: 3/4; overflow: hidden; margin-bottom: 18px; border-radius: 2px; background: var(--panel); }
         .module-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
         .module-card:hover .module-photo img { transform: scale(1.04); }
-        .module-card h3 { font-family: var(--font-body); font-size: 19px; font-weight: 700; margin: 12px 0 8px; }
+        .module-card h2 { font-family: var(--font-body); font-size: 19px; font-weight: 700; margin: 12px 0 8px; }
         .module-card p { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.6); margin: 0 0 14px; }
-        .module-link { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--primary-blue); text-transform: uppercase; }
-        .module-status { font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-left: 10px; }
+        .module-link { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #6f8ded; text-transform: uppercase; }
+        .module-status { font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: rgba(255,255,255,0.65); text-transform: uppercase; margin-left: 10px; }
+
+        .media-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 40px; padding: 26px; border-top: 1px solid var(--hairline); }
+        .media-row a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 14px; }
+        .media-row strong { color: #fff; margin-right: 6px; }
+        .media-row a:hover { color: #8fa3e6; }
 
         /* ============ FRAMEWORK STRIP — white editorial ============ */
         .framework-strip { background: #f2efe9; color: #111; padding: 72px 0; }
         .framework-wrap { max-width: 1300px; margin: 0 auto; padding: 0 48px; }
         .framework-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 46px; padding-bottom: 38px; border-bottom: 1px solid rgba(0,0,0,0.12); }
-        .framework-strip .label.accent { color: var(--primary-blue); font-size: 12px; letter-spacing: 2.5px; }
+        .framework-strip .label.accent { color: #2f55c8; font-size: 12px; letter-spacing: 2.5px; }
         .framework-headline { font-family: var(--font-display); font-weight: 700; font-style: normal; font-size: 34px; line-height: 1.16; margin-top: 14px; color: #111; letter-spacing: 0.2px; }
         .framework-quote { max-width: 400px; text-align: left; }
         .framework-quote blockquote {
@@ -138,7 +149,7 @@
             display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
         }
         .track-icon-circle img { width: 100%; height: 100%; display: block; }
-        .track-icon-card h4 { font-family: var(--font-body); font-size: 16px; font-weight: 700; margin: 0 0 6px; color: #111; letter-spacing: 0.1px; }
+        .track-icon-card h3 { font-family: var(--font-body); font-size: 16px; font-weight: 700; margin: 0 0 6px; color: #111; letter-spacing: 0.1px; }
         .track-icon-card p { font-size: 13px; line-height: 1.55; color: rgba(0,0,0,0.6); margin: 0; }
 
         /* ============ GUIDE SECTION (existing full detail, kept) ============ */
@@ -199,10 +210,11 @@
 </head>
 <body>
 
+<main id="main">
     <!-- HERO -->
     <section id="home" class="hero">
         <div class="hero-photo-full">
-            <img src="images/interviewchairs.png" alt="Interview studio, two chairs, New York skyline at night">
+            <img width="1672" height="941" src="images/web/interviewchairs.webp" alt="Interview studio, two chairs, New York skyline at night">
             <div class="hero-scrim"></div>
             <div class="hero-text">
                 <div class="label hero-eyebrow">Conversations. Ideas. A more conscious world.</div>
@@ -210,7 +222,6 @@
                 <p class="hero-desc">Mind Of Your Own&reg; is a framework, a body of work, and a growing platform exploring thought, identity, systems, AI, language, influence, and civic participation.</p>
                 <div class="cta-row">
                     <a href="#work" class="btn-primary">Explore the Work</a>
-                    <a href="#" class="btn-secondary">&#9654; Watch the Introduction</a>
                 </div>
             </div>
         </div>
@@ -220,34 +231,40 @@
     <div class="modules" id="work">
         <div class="module-grid">
             <a href="book.html" class="module-card">
-                <div class="module-photo"><img src="images/mindofyourown.png" alt="Mind Of Your Own — the book"></div>
+                <div class="module-photo"><img width="1000" height="1500" src="images/web/mindofyourown.webp" alt="Mind Of Your Own — the book"></div>
                 <span class="label accent">The Book</span>
                 <span class="module-status">Forthcoming</span>
-                <h3>Mind Of Your Own&reg;</h3>
+                <h2>Mind Of Your Own&reg;</h2>
                 <p>A deeper look at the architecture of your mind and the systems that shape it.</p>
                 <span class="module-link">Learn More &rarr;</span>
             </a>
             <a href="guide.html" class="module-card">
-                <div class="module-photo"><img src="images/moyosurvivalguide.png" alt="A Survival Guide for Democracy"></div>
+                <div class="module-photo"><img width="1000" height="1414" src="images/web/moyosurvivalguide.webp" alt="A Survival Guide for Democracy" loading="lazy" decoding="async"></div>
                 <span class="label accent">The Guide</span>
-                <h3>A Survival Guide for Democracy</h3>
+                <span class="module-status">Not Currently Available</span>
+                <h2>A Survival Guide for Democracy</h2>
                 <p>Clearer context. Sharper questions. A more informed you.</p>
-                <span class="module-link">Read the Guide &rarr;</span>
+                <span class="module-link">About the Guide &rarr;</span>
             </a>
             <a href="ai-consulting.html" class="module-card">
-                <div class="module-photo"><img src="images/table.png" alt="AI Consulting and Training"></div>
+                <div class="module-photo"><img width="1122" height="1402" src="images/web/table.webp" alt="AI Consulting and Training" loading="lazy" decoding="async"></div>
                 <span class="label accent">AI Consulting &amp; Training</span>
-                <h3>AI fluency for the cognitive edge.</h3>
+                <h2>AI fluency for the cognitive edge.</h2>
                 <p>Practical AI fluency training for individuals and organizations — hands-on, human-centered, one-on-one or group sessions.</p>
                 <span class="module-link">Explore Consulting &rarr;</span>
             </a>
-            <a href="#newsletter" class="module-card">
-                <div class="module-photo"><img src="images/microphonecoffee.png" alt="The Interviews — conversations that matter"></div>
-                <span class="label accent">The Interviews</span>
-                <h3>Conversations that matter.</h3>
-                <p>Thought leaders in AI, entertainment, politics, and culture. Coming soon.</p>
-                <span class="module-link">Get Notified &rarr;</span>
+            <a href="writing.html" class="module-card">
+                <div class="module-photo"><img width="1448" height="1086" src="images/web/typewriterr.webp" alt="" loading="lazy" decoding="async"></div>
+                <span class="label accent">Writing</span>
+                <h2>Papers and essays.</h2>
+                <p>Sourced investigations into AI infrastructure, institutional power, public policy and the systems shaping how people think and choose.</p>
+                <span class="module-link">Read the Writing &rarr;</span>
             </a>
+        </div>
+        <div class="media-row">
+            <span class="label">In development</span>
+            <a href="podcast.html"><strong>Podcast</strong> Ideas in motion. Questions worth following. <span aria-hidden="true">&rarr;</span></a>
+            <a href="podcast.html#interviews"><strong>The Interviews</strong> Conversations that matter. <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
 
@@ -257,7 +274,7 @@
             <div class="framework-top">
                 <div>
                     <span class="label accent">The Framework</span>
-                    <div class="framework-headline">Four tracks.<br>A more conscious tomorrow.</div>
+                    <h2 class="framework-headline">Four tracks.<br>A more conscious tomorrow.</h2>
                 </div>
                 <div class="framework-quote">
                     <blockquote>&ldquo;A more conscious world is possible.&rdquo;</blockquote>
@@ -268,41 +285,44 @@
             <div class="track-icons">
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img src="images/aifluency.png" alt="">
+                        <img width="144" height="144" src="images/web/aifluency.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                    <h4>AI Fluency</h4>
+                    <h3>AI Fluency</h3>
                     <p>Understand and apply AI with discernment.</p>
                 </div>
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img src="images/humanagency.png" alt="">
+                        <img width="144" height="144" src="images/web/humanagency.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                    <h4>Human Agency</h4>
+                    <h3>Human Agency</h3>
                     <p>Identity, thinking, and authorship.</p>
                 </div>
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img src="images/nextchapter.png" alt="">
+                        <img width="144" height="144" src="images/web/nextchapter.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                    <h4>The Next Chapter</h4>
+                    <h3>The Next Chapter</h3>
                     <p>How systems change &mdash; and how you can too.</p>
                 </div>
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img src="images/implementation.png" alt="">
+                        <img width="144" height="144" src="images/web/implementation.webp" alt="" loading="lazy" decoding="async">
                     </div>
-                    <h4>Implementation</h4>
+                    <h3>Implementation</h3>
                     <p>From insight to action in the real world.</p>
                 </div>
             </div>
         </div>
     </div>
 
+</main>
+
     <script src="nav.js"></script>
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                const target = document.querySelector(this.getAttribute('href'));
+                const id = this.getAttribute('href').slice(1);
+                const target = id && document.getElementById(id);
                 if (!target) return;
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth' });
