@@ -900,7 +900,7 @@
         // Coaching
         '<div class="cm-form-inner" id="cmf-coaching">' +
           '<div class="cm-accent-bar cm-accent-blue"></div>' +
-          '<p class="cm-eyebrow">C.T. Holland \u2014 Coaching</p>' +
+          '<p class="cm-eyebrow">Christofer Holland \u2014 Coaching</p>' +
           '<h2 class="cm-hed">Let\u2019s talk.</h2>' +
           '<div class="cm-row">' +
             '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
