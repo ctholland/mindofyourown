@@ -14,8 +14,9 @@ The site is built with HTML, CSS and JavaScript and hosted on Netlify. Shared na
 | `working-with-moyo.html` | Working with the practice |
 | `digital-nomad.html` | Digital organization |
 | `coaching.html` | Coaching and booking (`coaching-conversation.html` is the retired source; its URL redirects here) |
-| `book.html`, `guide.html`, `writing.html`, `writing-*.html` | Publications and writing |
+| `book.html`, `writing.html`, `writing-*.html` | Publications and writing |
 | `podcast.html` | Podcast |
+| `guide.html` | Survival Guide: source kept for future publication, not published. `/guide` redirects to Home |
 | `privacy.html`, `404.html` | Privacy notice and not-found page |
 | `images/web/` | Compressed WebP copies served by the pages; originals stay in `images/` |
 | `images/`, `writing/` | Website assets and published resources |
