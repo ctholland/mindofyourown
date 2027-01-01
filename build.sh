@@ -22,6 +22,14 @@ done
 # Shared script
 cp nav.js "$OUT/"
 
+# Browsers keep nav.js for hours. Stamp its address with a fingerprint of the file, so a changed
+# menu, footer or form is always fetched fresh alongside the pages.
+NAV_V=$(cksum nav.js | cut -d ' ' -f 1)
+for f in "$OUT"/*.html; do
+  sed "s/src=\"nav\.js\"/src=\"nav.js?v=$NAV_V\"/" "$f" > "$f.tmp"
+  mv "$f.tmp" "$f"
+done
+
 # Icons and search files
 cp favicon.png apple-touch-icon.png robots.txt sitemap.xml "$OUT/"
 
