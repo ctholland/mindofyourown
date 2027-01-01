@@ -184,7 +184,28 @@
     .aud-img { height: 170px; }
   }
 </style>
-</head>
+<style>h1,h2,h3,h4,blockquote{text-wrap:balance}p,li{text-wrap:pretty}</style><style>
+main{position:relative;overflow-x:clip}main>section{border:0!important;position:relative}main>section>.wrap{position:relative;z-index:2;max-width:1180px;padding:0 40px}.eyebrow{color:#5fdcd3}
+.dotgrid{background-image:none}.hero:before,.process:before,.audience:before,.stay:before{content:"";position:absolute;left:0;right:0;top:-110px;bottom:-110px;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,#000 60%,transparent)}
+.hero:before{top:0;background:radial-gradient(760px 500px at 20% 45%,rgba(62,205,196,.09),transparent 70%),radial-gradient(rgba(130,165,180,.17) 1px,transparent 1px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent);mask-image:linear-gradient(180deg,#000 50%,transparent)}
+.process:before{background:radial-gradient(900px 440px at 50% 50%,rgba(62,205,196,.1),transparent 72%)}.audience:before{background:radial-gradient(800px 460px at 85% 45%,rgba(65,105,225,.12),transparent 72%)}.stay:before{bottom:0;background:radial-gradient(700px 320px at 50% 50%,rgba(62,205,196,.09),transparent 72%)}
+.hero{padding:56px 0 50px}.hero-grid{grid-template-columns:1fr 1.15fr;gap:44px}.hero h1{font-size:clamp(33px,3.5vw,48px);margin:14px 0 18px}.hero p{font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.82);margin-bottom:26px}.micro{font-size:10.5px;color:rgba(255,255,255,.66);border-top-color:rgba(62,205,196,.2);padding-top:16px;margin-top:22px}
+.hero-image{height:440px;border-radius:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent);mask-composite:intersect}
+.section{padding:60px 0 64px}.section-title{margin-bottom:46px;max-width:680px}.section-title h2,.stay h2{font-size:clamp(25px,2.4vw,34px)}.section-title p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.82)}
+.steps{gap:24px;position:relative}.steps:before{content:"";position:absolute;left:10%;right:10%;top:25px;height:1px;background:linear-gradient(90deg,rgb(120,240,225),rgb(62,205,196),rgb(65,105,225));opacity:.6}
+.step{--g:110,232,218;position:relative;border:0;padding:0;min-height:0;text-align:center}.step:nth-child(2){--g:84,218,208}.step:nth-child(3){--g:62,205,196}.step:nth-child(4){--g:64,168,212}.step:nth-child(5){--g:70,130,226}
+.step-top{flex-direction:column;gap:14px;margin-bottom:8px}.step-top .icon{order:-1;width:50px;height:50px;color:#fff;border-color:rgba(var(--g),.85);background:radial-gradient(circle at 35% 30%,rgba(var(--g),.55),rgba(var(--g),.16)),#071012;box-shadow:0 0 24px rgba(var(--g),.42)}.icon svg{width:20px;height:20px}.num{font-size:12px;letter-spacing:.12em;color:rgb(var(--g))}.step:nth-child(5) .num{color:#8fb0f5}
+.step h3{font-size:18px;margin-bottom:9px;text-wrap:balance}.step p{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.82);margin:0 auto 12px;max-width:210px}.step small{font-size:10.5px;letter-spacing:.14em;color:#5fdcd3}
+.audience{padding:56px 0 50px}.audience-head{gap:48px;margin-bottom:34px}.audience-head h2{font-size:clamp(24px,2.3vw,33px);line-height:1.22}.audience-head p{font-size:15.5px;line-height:1.7;color:rgba(255,255,255,.82)}.audience-grid{gap:18px}.aud-body{padding:18px 20px 22px}.aud-body h3{font-size:20px;margin-bottom:7px}.aud-body p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.82);margin-bottom:12px}.aud-link{font-size:11px;letter-spacing:.1em;color:#5fdcd3}
+.reset{padding:20px 0 50px}.reset-box{grid-template-columns:.85fr 1.15fr}.reset-img{height:auto;min-height:420px;position:relative}.reset-img img{position:absolute;inset:0}.reset-copy{padding:36px 40px}.reset h2{font-size:clamp(25px,2.3vw,32px)}.reset p{font-size:15.5px;color:rgba(255,255,255,.82)}.check{gap:9px;margin-bottom:24px}.check li{font-size:14.5px;color:rgba(255,255,255,.84);padding-left:24px}.quote{font-size:17px}.quote small{font-size:10px;color:rgba(255,255,255,.66)}
+.stay{padding:60px 0 76px}.stay p{font-size:15.5px;color:rgba(255,255,255,.8);margin-bottom:24px}.btn{min-height:44px;font-size:12.5px;padding:12px 24px}
+@media(max-width:1100px){.reset-copy{grid-template-columns:1fr}.hero-image{height:380px}.audience-grid{grid-template-columns:1fr 1fr}.aud-img{height:200px}}
+@media(min-width:761px) and (max-width:1000px){.hero-buttons{flex-wrap:wrap}}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:30px;max-width:520px;margin:0 auto}.steps:before{content:none}.step{text-align:left;padding-left:74px;min-height:70px}.step-top{display:block;margin-bottom:4px}.step-top .icon{position:absolute;left:0;top:0}.step p{margin:0 0 8px;max-width:none}.step:not(:last-child):before{content:"";position:absolute;left:25px;top:50px;bottom:-30px;width:1px;background:linear-gradient(180deg,rgb(62,205,196),rgb(65,105,225));opacity:.55}}
+@media(max-width:760px){main>section>.wrap{padding:0 20px}.hero{padding:20px 0 30px}.hero-grid{grid-template-columns:1fr;gap:18px}.hero-image{height:300px}.section,.audience{padding:42px 0 44px}.section-title{text-align:left;margin-bottom:34px}.section-title p{margin:0}.audience-head{grid-template-columns:1fr;gap:14px}.reset-box{grid-template-columns:1fr}.reset-img{min-height:0;height:230px}.reset-copy{padding:26px 22px 28px}}
+@media(max-width:560px){.audience-grid{grid-template-columns:1fr}}
+</style><style>@media(max-width:640px){.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;white-space:normal;text-align:center}}</style><style>@media(min-width:901px){.step{display:flex;flex-direction:column}.step small{margin-top:auto}}
+@media(max-width:760px){.hero-image{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent)}.hero-image img{object-position:12% center}}</style></head>
 <body>
 
   <!-- nav.js prepends logo nav, appends footer + newsletter -->
@@ -196,7 +217,7 @@
       <div class="hero-copy">
         <div class="eyebrow">Digital Organization &amp; AI Workflow Support</div>
         <h1>Your project is<br>everywhere.<br><em>Let&rsquo;s fix that.</em></h1>
-        <p>From files and folders to creative assets, research, and AI tools, I help you organize your digital life and build practical systems that actually support the way you think and work.</p>
+        <p>From files and folders to creative assets, research, and AI tools, I help you organize your digital life and build practical systems that actually support the way you think and&nbsp;work.</p>
         <div class="hero-buttons">
           <a class="btn" href="#" data-contact-modal="digital-nomad">Work With Me &rarr;</a>
           <a class="btn secondary" href="#process">Explore the Approach</a>
@@ -214,7 +235,7 @@
       <div class="section-title">
         <div class="eyebrow">A clearer way forward</div>
         <h2>From <em>overwhelmed</em> to in flow.</h2>
-        <p>A practical, personalized process to organize your work, streamline your tools, and create a system that supports your next chapter.</p>
+        <p>A practical, personalized process to organize your work, streamline your tools, and create a system that supports your next&nbsp;chapter.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -223,7 +244,7 @@
             <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg></span>
           </div>
           <h3>Assess the Mess</h3>
-          <p>We take an honest look at your current setup — files, tools, habits, and friction points.</p>
+          <p>We take an honest look at your current setup — files, tools, habits, and friction&nbsp;points.</p>
           <small>See clearly</small>
         </div>
         <div class="step">
@@ -232,7 +253,7 @@
             <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
           </div>
           <h3>Define the Goal</h3>
-          <p>Get clear on what you want — and what &ldquo;organized&rdquo; actually means for you.</p>
+          <p>Get clear on what you want — and what &ldquo;organized&rdquo; actually means for&nbsp;you.</p>
           <small>Set direction</small>
         </div>
         <div class="step">
@@ -241,7 +262,7 @@
             <span class="icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
           </div>
           <h3>Design the System</h3>
-          <p>We build a structure for your files, tools, and workflows — tailored to how you think.</p>
+          <p>We build a structure for your files, tools, and workflows — tailored to how you&nbsp;think.</p>
           <small>Build structure</small>
         </div>
         <div class="step">
@@ -249,8 +270,8 @@
             <span class="num">04</span>
             <span class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2 2M17.1 17.1l2 2M4.9 19.1l2-2M17.1 6.9l2-2"/></svg></span>
           </div>
-          <h3>Add AI Where It Helps</h3>
-          <p>Integrate the right AI tools to save time, reduce friction, and expand what&rsquo;s possible.</p>
+          <h3>Add AI Where It&nbsp;Helps</h3>
+          <p>Integrate the right AI tools to save time, reduce friction, and expand what&rsquo;s&nbsp;possible.</p>
           <small>Amplify your work</small>
         </div>
         <div class="step">
@@ -259,7 +280,7 @@
             <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></span>
           </div>
           <h3>Keep It Going</h3>
-          <p>You get guidance, habits, and support so the system sticks — and grows with you.</p>
+          <p>You get guidance, habits, and support so the system sticks — and grows with&nbsp;you.</p>
           <small>Lasting progress</small>
         </div>
       </div>
@@ -273,39 +294,39 @@
           <div class="eyebrow">Different minds. Same challenges.</div>
           <h2>Different work. Same challenges.<br>A clearer way forward.</h2>
         </div>
-        <p>No matter your medium, the goal is the same — less chaos, more creative flow. I work with individuals across creative and knowledge-based fields to build systems that actually fit how they think and work.</p>
+        <p>No matter your medium, the goal is the same — less chaos, more creative flow. I work with individuals across creative and knowledge-based fields to build systems that actually fit how they think and&nbsp;work.</p>
       </div>
       <div class="audience-grid">
         <article class="aud-card">
           <div class="aud-img"><img width="1448" height="1086" src="images/web/typewriterr.webp" alt="Writer workspace"></div>
           <div class="aud-body">
             <h3>Writers</h3>
-            <p>Organize your ideas, drafts, and research so you can focus on writing.</p>
-            <div class="aud-link">&mdash; Ideas to impact &rarr;</div>
+            <p>Organize your ideas, drafts, and research so you can focus on&nbsp;writing.</p>
+            <div class="aud-link">&mdash; Ideas to impact</div>
           </div>
         </article>
         <article class="aud-card">
           <div class="aud-img"><img width="1448" height="1086" src="images/web/musicfiles.webp" alt="Music production workspace" loading="lazy" decoding="async"></div>
           <div class="aud-body">
             <h3>Musicians</h3>
-            <p>Keep your tracks, samples, and creative assets in sync.</p>
-            <div class="aud-link">&mdash; From sessions to systems &rarr;</div>
+            <p>Keep your tracks, samples, and creative assets in&nbsp;sync.</p>
+            <div class="aud-link">&mdash; From sessions to systems</div>
           </div>
         </article>
         <article class="aud-card">
           <div class="aud-img"><img width="1448" height="1086" src="images/web/paintbrushes.webp" alt="Artist workspace" loading="lazy" decoding="async"></div>
           <div class="aud-body">
             <h3>Artists</h3>
-            <p>Organize your creative work, references, and projects in one place.</p>
-            <div class="aud-link">&mdash; A clearer creative life &rarr;</div>
+            <p>Organize your creative work, references, and projects in one&nbsp;place.</p>
+            <div class="aud-link">&mdash; A clearer creative life</div>
           </div>
         </article>
         <article class="aud-card">
           <div class="aud-img"><img width="1448" height="1086" src="images/web/deskgoldglobe.webp" alt="Research workspace" loading="lazy" decoding="async"></div>
           <div class="aud-body">
             <h3>Researchers</h3>
-            <p>Manage your sources, notes, and references with clarity.</p>
-            <div class="aud-link">&mdash; Turn complexity into clarity &rarr;</div>
+            <p>Manage your sources, notes, and references with&nbsp;clarity.</p>
+            <div class="aud-link">&mdash; Turn complexity into clarity</div>
           </div>
         </article>
       </div>
@@ -322,12 +343,12 @@
           <div>
             <div class="eyebrow">Get started</div>
             <h2>Digital Reset &mdash; <span>$175</span></h2>
-            <p>A focused, 90-minute working session to help you get organized, set up the right tools, and create a clear next step plan.</p>
+            <p>A focused, 90-minute working session to help you get organized, set up the right tools, and create a clear next step&nbsp;plan.</p>
             <ul class="check">
               <li>Pre-session questionnaire</li>
               <li>90-minute working session (Zoom)</li>
               <li>Personalized recommendations</li>
-              <li>Session notes and next steps</li>
+              <li>Session notes and next&nbsp;steps</li>
             </ul>
             <a class="btn" href="#" data-contact-modal="digital-nomad">Request Your Digital Reset &rarr;</a>
           </div>
@@ -343,8 +364,8 @@
   <section class="stay">
     <div class="wrap">
       <div class="eyebrow">Stay in the loop</div>
-      <h2>A more organized you is possible.</h2>
-      <p>Practical ideas and resources to help you move forward with clarity.</p>
+      <h2>A more organized you is&nbsp;possible.</h2>
+      <p>Practical ideas and resources to help you move forward with&nbsp;clarity.</p>
       <a class="btn" href="#newsletter" data-newsletter-modal>Get Updates &rarr;</a>
     </div>
   </section>

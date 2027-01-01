@@ -9,8 +9,7 @@
     { label: 'Consulting', children: [
         { label: 'AI Consulting', href: root + 'ai-consulting.html' },
         { label: 'Digital Organization', href: root + 'digital-nomad.html' },
-        { label: 'Coaching', href: root + 'coaching.html' },
-        { label: 'Working With MOYO', href: root + 'working-with-moyo.html' }
+        { label: 'Coaching + Conversation', href: root + 'coaching.html' }
     ]},
     { label: 'Publications', children: [
         { label: 'Mind Of Your Own', href: root + 'book.html' },
@@ -470,8 +469,6 @@
           '<span class="sf-tagline">A more conscious world is possible.</span>' +
         '</div>' +
         '<div class="sf-links">' +
-          '<a href="' + root + 'podcast.html">Podcast</a>' +
-          '<a href="' + root + 'podcast.html#interviews">Interviews</a>' +
           '<a href="mailto:info@mindofyourown.com">Contact</a>' +
           '<a href="#newsletter" data-newsletter-modal>Newsletter</a>' +
           '<a href="' + root + 'privacy.html">Privacy</a>' +
@@ -483,7 +480,6 @@
             '<button type="submit" id="sfSubmit">Join</button>' +
           '</form>' +
           '<div class="sf-form-message" id="sfMessage" role="status" aria-live="polite"></div>' +
-          '<p class="sf-privacy">Your email joins the Mind Of Your Own&reg; list (Mailchimp). Unsubscribe anytime. <a href="' + root + 'privacy.html">Privacy</a></p>' +
         '</div>' +
       '</div>' +
       '<div class="sf-social">' +
@@ -900,16 +896,16 @@
         // Coaching
         '<div class="cm-form-inner" id="cmf-coaching">' +
           '<div class="cm-accent-bar cm-accent-blue"></div>' +
-          '<p class="cm-eyebrow">Christofer Holland \u2014 Coaching</p>' +
+          '<p class="cm-eyebrow">Christofer Holland \u2014 Coaching + Conversation</p>' +
           '<h2 class="cm-hed">Let\u2019s talk.</h2>' +
           '<div class="cm-row">' +
             '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
             '<div class="cm-field"><label>Email <span class="cm-req">(required)</span></label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>' +
           '</div>' +
-          '<div class="cm-field"><label>Session length</label>' +
+          '<div class="cm-field"><label>Session type</label>' +
             '<div class="cm-radio-row">' +
-              '<label class="cm-radio"><input type="radio" name="session-type" value="Coaching, 30 minutes"> 30 minutes</label>' +
-              '<label class="cm-radio"><input type="radio" name="session-type" value="Coaching, 60 minutes"> 60 minutes</label>' +
+              '<label class="cm-radio"><input type="radio" name="session-type" value="Coaching"> Coaching</label>' +
+              '<label class="cm-radio"><input type="radio" name="session-type" value="Conversation"> Conversation</label>' +
               '<label class="cm-radio"><input type="radio" name="session-type" value="Not sure yet"> Not sure yet</label>' +
             '</div>' +
           '</div>' +

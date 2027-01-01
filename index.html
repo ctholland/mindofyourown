@@ -64,7 +64,7 @@
             text-transform: uppercase;
         }
 
-        .label.accent { color: #6f8ded; }
+        .label.accent { color: var(--primary-blue); }
 
         /* ============ HERO — full-bleed, image-dominant ============ */
         .hero { position: relative; padding: 0; }
@@ -110,31 +110,26 @@
 
         /* ============ MODULE ROW ============ */
         .modules { border-top: 1px solid var(--hairline); margin-top: 56px; }
-        .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .module-grid { display: grid; grid-template-columns: repeat(4, 1fr); } #work .module-grid { grid-template-columns: repeat(3, 1fr); } #work .module-photo { aspect-ratio: 4/5; } @media (max-width:640px){ #work .module-grid { grid-template-columns: 1fr; } }
         .module-card {
             border-right: 1px solid var(--hairline); padding: 30px 26px 34px;
             text-decoration: none; color: #fff; display: block;
         }
         .module-grid a.module-card:last-child { border-right: none; }
-        .module-photo { width: 100%; aspect-ratio: 4/5; overflow: hidden; margin-bottom: 18px; border-radius: 2px; background: var(--panel); }
+        .module-photo { width: 100%; aspect-ratio: 3/4; overflow: hidden; margin-bottom: 18px; border-radius: 2px; background: var(--panel); }
         .module-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
         .module-card:hover .module-photo img { transform: scale(1.04); }
         .module-card h2 { font-family: var(--font-body); font-size: 19px; font-weight: 700; margin: 12px 0 8px; }
         .module-card p { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.6); margin: 0 0 14px; }
-        .module-link { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #6f8ded; text-transform: uppercase; }
-        .module-status { font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: rgba(255,255,255,0.65); text-transform: uppercase; margin-left: 10px; }
-
-        .media-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 40px; padding: 26px; border-top: 1px solid var(--hairline); }
-        .media-row a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 14px; }
-        .media-row strong { color: #fff; margin-right: 6px; }
-        .media-row a:hover { color: #8fa3e6; }
+        .module-link { font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--primary-blue); text-transform: uppercase; }
+        .module-status { font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-left: 10px; }
 
         /* ============ FRAMEWORK STRIP — white editorial ============ */
         .framework-strip { background: #f2efe9; color: #111; padding: 72px 0; }
         .framework-wrap { max-width: 1300px; margin: 0 auto; padding: 0 48px; }
         .framework-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 46px; padding-bottom: 38px; border-bottom: 1px solid rgba(0,0,0,0.12); }
-        .framework-strip .label.accent { color: #2f55c8; font-size: 12px; letter-spacing: 2.5px; }
-        .framework-headline { font-family: var(--font-display); font-weight: 700; font-style: normal; font-size: 34px; line-height: 1.16; margin-top: 14px; color: #111; letter-spacing: 0.2px; }
+        .framework-strip .label.accent { color: var(--primary-blue); font-size: 12px; letter-spacing: 2.5px; }
+        .framework-headline { font-family: var(--font-display); font-weight: 700; font-style: normal; font-size: 34px; line-height: 1.16; margin: 14px 0 0; color: #111; letter-spacing: 0.2px; }
         .framework-quote { max-width: 400px; text-align: left; }
         .framework-quote blockquote {
             font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 23px;
@@ -167,7 +162,8 @@
             .hero-text { max-width: 100%; padding: 0 24px; }
             .hero h1 { font-size: 34px; }
             .hero-scrim { background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.88) 78%, rgba(0,0,0,0.95) 100%); }
-            .module-card { padding: 24px 18px 28px; }
+            .module-grid { grid-template-columns: 1fr 1fr; }
+            .module-grid a.module-card { border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
             .framework-top { flex-direction: column; align-items: flex-start; }
             .track-icons { grid-template-columns: 1fr 1fr; row-gap: 34px; }
             .track-icon-card { text-align: center; }
@@ -202,13 +198,11 @@
             .btn-primary, .btn-secondary { text-align: center; display: block; }
             /* ── OTHER ── */
             .module-grid { grid-template-columns: 1fr; }
-            .module-card { padding: 30px 26px 34px; border-right: none; }
-            .module-card + .module-card { border-top: 1px solid var(--hairline); }
             .newsletter-form { flex-direction: column; }
             .track-icons { grid-template-columns: 1fr; row-gap: 32px; }
         }
     </style>
-</head>
+<style>#work .module-grid{max-width:1080px;margin:0 auto}#work .module-photo{max-width:230px;aspect-ratio:4/5}#work .module-grid a.module-card:first-child{border-left:1px solid var(--hairline)}#work .module-grid a.module-card:last-child{border-right:1px solid var(--hairline)}@media(max-width:640px){#work .module-photo{max-width:190px}}</style><style>h1,h2,h3,h4,blockquote{text-wrap:balance}p,li{text-wrap:pretty}</style><style>@media(max-width:640px){#work .module-card{text-align:center}#work .module-photo{margin-left:auto;margin-right:auto}#work .module-card p{max-width:320px;margin-left:auto;margin-right:auto}.framework-top{align-items:center;text-align:center}.framework-quote{text-align:center}.framework-quote-rule{margin-left:auto;margin-right:auto}}</style><style>@media(max-width:640px){.hero .cta-row{width:100%;max-width:none}.hero .btn-primary,.hero .btn-secondary{width:100%}}</style></head>
 <body>
 
 <main id="main">
@@ -220,9 +214,10 @@
             <div class="hero-text">
                 <div class="label hero-eyebrow">Conversations. Ideas. A more conscious world.</div>
                 <h1>Think deeper.<br>Participate more.<br><em>Author what's next.</em></h1>
-                <p class="hero-desc">Mind Of Your Own&reg; is a framework, a body of work, and a growing platform exploring thought, identity, systems, AI, language, influence, and civic participation.</p>
+                <p class="hero-desc">Mind Of Your Own&reg; is a framework, a body of work, and a growing platform exploring thought, identity, systems, AI, language, influence, and civic&nbsp;participation.</p>
                 <div class="cta-row">
                     <a href="#work" class="btn-primary">Explore the Work</a>
+                    <a href="#" class="btn-secondary">&#9654;&#xFE0E; Watch the Introduction</a>
                 </div>
             </div>
         </div>
@@ -231,33 +226,28 @@
     <!-- MAJOR WORLDS -->
     <div class="modules" id="work">
         <div class="module-grid">
-            <a href="book.html" class="module-card">
+            <a class='module-card' href='book.html'>
                 <div class="module-photo"><img width="1000" height="1500" src="images/web/mindofyourown.webp" alt="Mind Of Your Own — the book"></div>
                 <span class="label accent">The Book</span>
                 <span class="module-status">Forthcoming</span>
                 <h2>Mind Of Your Own&reg;</h2>
-                <p>A deeper look at the architecture of your mind and the systems that shape it.</p>
+                <p>A deeper look at the architecture of your mind and the systems that shape&nbsp;it.</p>
                 <span class="module-link">Learn More &rarr;</span>
             </a>
-            <a href="ai-consulting.html" class="module-card">
-                <div class="module-photo"><img width="1122" height="1402" src="images/web/table.webp" alt="AI Consulting and Training" loading="lazy" decoding="async"></div>
+            <a class='module-card' href='ai-consulting.html'>
+                <div class="module-photo"><img width="1122" height="1402" src="images/web/table.webp" alt="AI Consulting and Training"></div>
                 <span class="label accent">AI Consulting &amp; Training</span>
-                <h2>AI fluency for the cognitive edge.</h2>
-                <p>Practical AI fluency training for individuals and organizations — hands-on, human-centered, one-on-one or group sessions.</p>
+                <h2>AI fluency for the cognitive&nbsp;edge.</h2>
+                <p>Practical AI fluency training for individuals and organizations — hands-on, human-centered, one-on-one or group&nbsp;sessions.</p>
                 <span class="module-link">Explore Consulting &rarr;</span>
             </a>
-            <a href="writing.html" class="module-card">
-                <div class="module-photo"><img width="1448" height="1086" src="images/web/typewriterr.webp" alt="" loading="lazy" decoding="async"></div>
-                <span class="label accent">Writing</span>
-                <h2>Papers and essays.</h2>
-                <p>Sourced investigations into AI infrastructure, institutional power, public policy and the systems shaping how people think and choose.</p>
-                <span class="module-link">Read the Writing &rarr;</span>
+            <a href="#newsletter" class="module-card" data-newsletter-modal>
+                <div class="module-photo"><img width="1122" height="1402" src="images/web/microphonecoffee.webp" alt="The Interviews — conversations that matter"></div>
+                <span class="label accent">The Interviews</span>
+                <h2>Conversations that matter.</h2>
+                <p>Thought leaders in AI, entertainment, politics, and culture. Coming&nbsp;soon.</p>
+                <span class="module-link">Get Notified &rarr;</span>
             </a>
-        </div>
-        <div class="media-row">
-            <span class="label">In development</span>
-            <a href="podcast.html"><strong>Podcast</strong> Ideas in motion. Questions worth following. <span aria-hidden="true">&rarr;</span></a>
-            <a href="podcast.html#interviews"><strong>The Interviews</strong> Conversations that matter. <span aria-hidden="true">&rarr;</span></a>
         </div>
     </div>
 
@@ -271,38 +261,38 @@
                 </div>
                 <div class="framework-quote">
                     <blockquote>&ldquo;A more conscious world is possible.&rdquo;</blockquote>
-                    <cite>&mdash; Christofer Holland</cite>
+                    <cite>&mdash; C.T. Holland</cite>
                     <div class="framework-quote-rule"></div>
                 </div>
             </div>
             <div class="track-icons">
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img width="144" height="144" src="images/web/aifluency.webp" alt="" loading="lazy" decoding="async">
+                        <img width="144" height="144" src="images/web/aifluency.webp" alt="">
                     </div>
                     <h3>AI Fluency</h3>
-                    <p>Understand and apply AI with discernment.</p>
+                    <p>Understand and apply AI with&nbsp;discernment.</p>
                 </div>
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img width="144" height="144" src="images/web/humanagency.webp" alt="" loading="lazy" decoding="async">
+                        <img width="144" height="144" src="images/web/humanagency.webp" alt="">
                     </div>
                     <h3>Human Agency</h3>
                     <p>Identity, thinking, and authorship.</p>
                 </div>
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img width="144" height="144" src="images/web/nextchapter.webp" alt="" loading="lazy" decoding="async">
+                        <img width="144" height="144" src="images/web/nextchapter.webp" alt="">
                     </div>
                     <h3>The Next Chapter</h3>
-                    <p>How systems change &mdash; and how you can too.</p>
+                    <p>How systems change &mdash; and how you can&nbsp;too.</p>
                 </div>
                 <div class="track-icon-card">
                     <div class="track-icon-circle">
-                        <img width="144" height="144" src="images/web/implementation.webp" alt="" loading="lazy" decoding="async">
+                        <img width="144" height="144" src="images/web/implementation.webp" alt="">
                     </div>
                     <h3>Implementation</h3>
-                    <p>From insight to action in the real world.</p>
+                    <p>From insight to action in the real&nbsp;world.</p>
                 </div>
             </div>
         </div>

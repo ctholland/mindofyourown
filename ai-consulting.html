@@ -320,7 +320,58 @@ section[id]{scroll-margin-top:96px}
 /* Mobile: tighter transition from the A-D tracks into the closing call to action */
 @media(max-width:620px){.tracks{padding-bottom:52px}.ai-cta{padding-top:50px}}
 </style>
-</head>
+<style>.ai-cta .cta-note{margin-top:22px}.svc-grid{grid-template-columns:repeat(3,1fr)}.svc-card{padding:24px 22px 22px}.svc-card h3{font-size:19px}.svc-card p{font-size:14px}.principles{list-style:none}.stage{padding-right:104px}@media(max-width:980px){.svc-grid,.apps-grid{grid-template-columns:1fr}}@media(max-width:620px){.stage{padding-right:20px}}</style><style>@media(min-width:981px){.stages{gap:5px}.stage{padding-top:9px;padding-bottom:9px}.stage-n{width:30px;height:30px;font-size:13px}.stages:before{left:32px;top:26px;bottom:26px}.stage h3{font-size:16px;margin:0 0 2px}.stage p{font-size:13px;line-height:1.45}.stage:before{font-size:40px}.eng-intro:after{height:170px;margin-top:22px}}</style><style>h1,h2,h3,h4,blockquote{text-wrap:balance}p,li{text-wrap:pretty}</style><style>.hi-symbol{display:block;margin:0 auto 18px}.hi-center{position:relative;overflow:hidden;text-align:center}.hi-center .wrap{position:relative;z-index:1}.hi-center p{margin-left:auto;margin-right:auto}.hi-center .phil-copy{max-width:640px;font-size:15px}.hi-center .hi-close{max-width:none}.hi-art{position:absolute;right:0;top:0;height:100%;width:auto;max-width:50%;object-fit:cover;object-position:right center;opacity:.34;filter:brightness(1.5) saturate(1.2);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);pointer-events:none}@media(max-width:700px){.hi-art{opacity:.16;max-width:90%}}</style><style>
+/* labels and attributions: more contrast */
+.label,.chip-label{color:#b3c2f8}.center-quote cite{color:rgba(255,255,255,.78);font-size:10.5px}.svc-num,.svc-link{color:#b3c2f8}
+/* hero */
+@media(min-width:981px){.hero{padding:34px 0 40px}.hero-photo{min-height:430px}}.text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}.text-link span{color:#8fa3e6;transition:transform .2s}.text-link:hover span{transform:translateX(4px)}.text-link:hover{text-decoration:underline;text-underline-offset:5px}
+/* quotes: no hard edges */
+.center-quote,#philosophy,.services,.method,.engagement{background-color:transparent}.center-quote{border:0;background:none;padding:24px 0}.hero{border-bottom:0}.center-quote:before{content:none}
+/* AI for HI supports the headline instead of competing with it */
+.philosophy.hi-center{border:0;padding:32px 0 36px}.hi-center .hi-mark{font-size:clamp(34px,3.6vw,46px);margin:8px 0}.hi-center .hi-sub{font-size:clamp(17px,1.4vw,20px);margin-bottom:14px}.hi-center .hi-symbol{margin-bottom:14px}.hi-center .phil-label{margin:18px 0 8px}.hi-center .phil-copy{margin-bottom:10px}.hi-center .hi-close{font-size:clamp(20px,1.7vw,24px);margin-top:20px}
+/* services keep their cards */
+.services{border:0;padding:36px 0 40px}.svc-head{margin-bottom:24px}
+/* AIM ASSIGN ASSESS OWN: open columns, thin separators */
+.method{padding:34px 0 36px}.method-head{margin-bottom:24px}.method-grid{gap:0}.method-card{border:0;background:none;box-shadow:none;min-height:0;padding:2px 26px;overflow:visible}.method-card:before,.method-card:after{content:none}.method-card+.method-card{border-left:1px solid rgba(143,163,230,.28)}.method-card:first-child{padding-left:0}.method-card:last-child{padding-right:0}.method-card h3{font-size:19px}.method-card p{font-size:13.5px;color:rgba(255,255,255,.8);max-width:none}.method-card .method-icon{top:2px;right:26px;opacity:.75}.method-card:last-child .method-icon{right:0}.method-meta{font-size:9.5px;color:rgba(255,255,255,.66)}
+/* seven stages: the line stays, the boxes and big numbers go */
+.engagement{border:0;padding:36px 0 38px}.stage{border:0!important;background:none!important;box-shadow:none;padding-right:0}.stage:before{content:none}.stage:hover{background:none}.stage-n{background:radial-gradient(circle at 35% 30%,rgba(var(--g),.7),rgba(var(--g),.2)),#080b14}
+/* who it serves: plain text */
+.practice{border:0;padding:36px 0 38px}.plainlist{margin:7px 0 0;font-size:16px;line-height:1.65;max-width:470px;color:rgba(255,255,255,.88)}.chip-group+.chip-group{margin-top:18px}
+.ai-cta{padding-top:38px;padding-bottom:44px;min-height:0}
+@media(max-width:980px){.method-grid{gap:30px 0}.method-card:nth-child(odd){padding-left:0;border-left:0}.method-card:nth-child(even){padding-right:0}.method-card:nth-child(even) .method-icon{right:0}}
+@media(max-width:620px){.method-grid{gap:0}.method-card,.method-card:nth-child(n){padding:20px 0;border-left:0}.method-card+.method-card{border-top:1px solid rgba(143,163,230,.24)}.method-card .method-icon,.method-card:nth-child(n) .method-icon{right:0;top:20px}.philosophy.hi-center,.services,.method,.engagement,.practice{padding-top:32px;padding-bottom:34px}.stage{padding:9px 0 9px 15px}.text-link{justify-content:center}}
+</style><style>
+/* backgrounds: each glow sits on its own layer, spills past its section and fades out, so no band has an edge */
+main,body{background-color:#000}.hero,.center-quote,.philosophy,.services,.method,.engagement,.practice,.ai-cta{position:relative;overflow:visible;isolation:auto}
+.services,.method,.engagement,.ai-cta{background:none!important}.method:before{content:none}
+.services:after,.method:after,.engagement:after{content:"";position:absolute;left:0;right:0;top:-130px;bottom:-130px;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%,#000 62%,transparent);mask-image:linear-gradient(180deg,transparent,#000 38%,#000 62%,transparent)}
+.services:after{background:radial-gradient(900px 480px at 40% 50%,rgba(var(--glow-blue),.10),transparent 72%),radial-gradient(620px 420px at 92% 62%,rgba(var(--glow-violet),.08),transparent 72%)}
+.method:after{background:radial-gradient(860px 460px at 50% 50%,rgba(var(--glow-blue),.13),transparent 72%)}
+.engagement:after{background:radial-gradient(760px 560px at 88% 42%,rgba(var(--glow-blue),.12),transparent 72%),radial-gradient(620px 480px at 6% 66%,rgba(var(--glow-violet),.09),transparent 72%)}
+.ai-cta:before{background:radial-gradient(760px 420px at 50% 62%,rgba(var(--glow-blue),.10),transparent 72%)}
+.services>.wrap,.method>.wrap,.engagement>.wrap,.practice>.wrap,.ai-cta-inner,.center-quote>*{position:relative;z-index:1}
+main .hero,main .services,main .method,main .engagement,main .practice,.hero,.services,.method,.engagement,.practice,.philosophy.hi-center{overflow-x:clip;overflow-y:visible}
+.ai-cta{overflow:hidden}
+.hero.dotgrid,.practice.dotgrid{background-image:none}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(rgba(116,137,190,.22) 1px,transparent 1px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.practice:after{content:"";position:absolute;left:0;right:0;top:-60px;bottom:-60px;z-index:0;pointer-events:none;background:radial-gradient(560px 320px at 92% 50%,rgba(var(--glow-violet),.10),transparent 72%),radial-gradient(rgba(116,137,190,.22) 1px,transparent 1px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%,#000 55%,transparent);mask-image:linear-gradient(180deg,transparent,#000 45%,#000 55%,transparent)}
+.philosophy.hi-center{background:none}.philosophy.hi-center:after{content:"";position:absolute;left:0;right:0;top:-120px;bottom:-120px;z-index:0;pointer-events:none;background:radial-gradient(800px 420px at 22% 50%,rgba(65,105,225,.09),transparent 72%)}
+.hi-art{-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,transparent,#000 24%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(180deg,transparent,#000 24%,#000 70%,transparent);mask-composite:intersect}
+/* rhythm: working sections, then a quiet one */
+.philosophy.hi-center{padding:84px 0 92px}.hi-center .hi-symbol{margin-bottom:20px}.hi-center .hi-mark{margin:12px 0 10px}.hi-center .hi-sub{margin-bottom:22px}.hi-center .phil-label{margin:32px 0 12px}.hi-center .hi-close{margin-top:36px}
+.center-quote{padding:92px 0}.center-quote blockquote{font-size:clamp(21px,1.9vw,27px);line-height:1.42}.center-quote cite{margin-top:22px}
+.services{padding:76px 0 80px}.svc-head{margin-bottom:36px}
+.method{padding:80px 0 76px}.method-head{margin-bottom:56px}.method-card{display:flex;flex-direction:column}.method-card p{margin-bottom:22px}.method-meta{margin-top:auto}
+.engagement{padding:76px 0 80px}.practice{padding:80px 0}.chip-group+.chip-group{margin-top:30px}.practice-links{margin-top:30px}
+.ai-cta{padding-top:84px;padding-bottom:92px}
+@media(min-width:981px){.hero{padding:58px 0 64px}.hero-photo{min-height:470px}.svc-grid{gap:24px}.stage{padding-top:17px;padding-bottom:17px}.stage h3{margin-bottom:5px}}
+@media(max-width:980px){.svc-grid{gap:24px}.stage{padding-top:14px;padding-bottom:14px}.method-grid{row-gap:44px}}
+@media(max-width:620px){.philosophy.hi-center,.services,.method,.engagement,.practice{padding-top:56px;padding-bottom:58px}.center-quote{padding:64px 0}.method-head{margin-bottom:28px}.method-grid{row-gap:0}.method-card,.method-card:nth-child(n){padding:26px 0}.method-card .method-icon,.method-card:nth-child(n) .method-icon{top:26px}.method-card p{margin-bottom:14px}.svc-grid{gap:18px}.ai-cta{padding-top:60px;padding-bottom:68px}}
+</style><style>
+@media(min-width:981px){.practice-grid>:last-child{margin-top:-3px}}
+.practice .section-copy,.practice .plainlist{font-size:15px;line-height:1.65;color:rgba(255,255,255,.84)}
+@media(min-width:981px){.center-quote{padding:64px 0}.philosophy.hi-center{padding-bottom:82px}.services{padding:66px 0 69px}.method{padding-top:69px}.engagement{padding-bottom:69px}.practice{padding:69px 0 71px}.ai-cta{padding-top:73px}}
+</style></head>
 <body>
 <main id="main">
 
@@ -330,13 +381,12 @@ section[id]{scroll-margin-top:96px}
       <div>
         <div class="label">AI Consulting &amp; Training</div>
         <div class="designation"><span class="d-name">Christofer Holland</span><span class="d-role">AI Consultant, Workflow Strategist &amp; Educator</span></div>
-        <h1>AI fluency for people<br>who want the <span class="accent">cognitive</span><br>edge.</h1>
-        <p class="hero-desc">Practical fluency. Deeper agency. Real-world implementation. Human judgment remains in the loop.</p>
+        <h1>AI fluency for people who want the <span class="accent">cognitive</span> edge.</h1>
+        <p class="hero-desc">Practical fluency. Deeper agency. Real-world implementation. Human judgment remains in the&nbsp;loop.</p>
         <div class="cta-row">
           <a href="#" class="btn btn-fill" data-contact-modal="ai-consulting">Request an Introductory Conversation →</a>
-          <a href="#method" class="btn btn-outline">Explore the Approach</a>
+          <a href="#method" class="text-link">Explore the Approach <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="hero-signal">Human judgment remains in the loop</div>
       </div>
       <div class="hero-photo">
         <img class="main" width="1122" height="1402" src="images/web/table.webp" alt="Consulting session, warm studio setting">
@@ -346,47 +396,39 @@ section[id]{scroll-margin-top:96px}
   </div>
 </section>
 
-<section class="practice dotgrid" id="practice">
-  <div class="wrap practice-grid">
-    <div>
-      <div class="label">The Practice</div>
-      <h2 class="section-title">An independent consulting practice, built around your work.</h2>
-      <p class="section-copy">Mind Of Your Own&reg; provides practical, human-centered AI consulting, workflow development, digital organization and education.</p>
-      <div class="practice-links cta-row">
-        <a href="working-with-moyo.html" class="btn btn-outline">How We Work Together</a>
-        <a href="#services" class="btn btn-outline">See the Services</a>
-      </div>
-    </div>
-    <div>
-      <div class="chip-group">
-        <div class="chip-label">Who the practice serves</div>
-        <ul class="chips">
-          <li class="chip">Independent professionals</li>
-          <li class="chip">Small businesses</li>
-          <li class="chip">Nonprofit organizations</li>
-          <li class="chip">Creative professionals and organizations</li>
-          <li class="chip">Small teams</li>
-        </ul>
-      </div>
-      <div class="chip-group">
-        <div class="chip-label">How engagements run</div>
-        <ul class="chips">
-          <li class="chip">Remote</li>
-          <li class="chip">On-site in New York City</li>
-          <li class="chip">Hybrid</li>
-        </ul>
-      </div>
-    </div>
+<section class="center-quote">
+  <div class="wrap">
+    <blockquote>&ldquo;We cannot prepare people for artificial intelligence without preparing them to work with their own intelligence.&rdquo;</blockquote>
+    <cite>Christofer Holland · Mind Of Your Own®</cite>
   </div>
 </section>
 
-<section class="opportunity dotgrid">
-  <div class="wrap opportunity-grid">
-    <div class="opportunity-copy">
-      <div class="label">The Opportunity</div>
-      <h2 class="section-title">More capability.<br>More authorship.</h2>
+<section class="philosophy hi-center" id="philosophy">
+  <img class="hi-art" width="900" height="1125" src="images/web/Bblockbckgrnd.webp" alt="">
+  <div class="wrap">
+    <img class="hi-symbol" src="images/web/hi-symbol.svg" width="58" height="58" alt="HI symbol">
+    <div class="label">Governing Philosophy</div>
+    <h2 class="hi-mark">AI for HI</h2>
+    <p class="hi-sub">Artificial Intelligence for Human Intelligence.</p>
+    <p class="phil-copy">Artificial intelligence should enhance human capability, not replace human&nbsp;judgment.</p>
+    <div class="chip-label phil-label">Empowerment, Not Dependency</div>
+    <p class="phil-copy">Our objective is not to make you dependent on artificial intelligence or on our consulting services. It is to help you develop the knowledge, skills and systems to operate independently. We optimize before we automate, preserve human oversight and place education at the center of&nbsp;implementation.</p>
+    <p class="hi-close">The better it works, the less dependent you become on&nbsp;it.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="svc-head">
+      <div class="label">Consulting Services</div>
+      <h2 class="section-title">Three ways to work&nbsp;together.</h2>
+      <p class="section-copy">Every engagement begins with a conversation about your objectives. Scope, deliverables and estimates are defined in writing before work&nbsp;begins.</p>
     </div>
-    <p class="section-copy opportunity-statement">AI changes what work looks like. It also changes what it means to be human at work. The aim is not merely to use the tools. It is to build practical fluency while keeping judgment, context, and authorship human.</p>
+    <div class="svc-grid">
+      <article class="svc-card"><div class="svc-num">01</div><h3>AI Fluency Training</h3><p>Learn to use AI well and keep your own judgment. One-to-one sessions, introductory workshops, and half-day or full-day team&nbsp;training.</p><p class="svc-note">The Mind Of Your Own&reg; AI Fluency course and workbook are currently in&nbsp;development.</p></article>
+      <article class="svc-card"><div class="svc-num">02</div><h3>Digital Organization</h3><p>Get your files, projects and knowledge into a structure you can find your way around, and keep&nbsp;using.</p><p class="svc-note">Includes the Digital Reset, a focused 90-minute working&nbsp;session.</p><a class="svc-link" href="digital-nomad.html">Digital Organization &rarr;</a></article>
+      <article class="svc-card"><div class="svc-num">03</div><h3>AI &amp; Workflow Review</h3><p>Not everything needs to be automated to be improved. A clear look at how you work now: what repeats, where things get stuck, and where AI would help. You leave with a practical&nbsp;plan.</p></article>
+    </div>
   </div>
 </section>
 
@@ -395,32 +437,31 @@ section[id]{scroll-margin-top:96px}
     <div class="method-head">
       <div class="label">A Human-Centered Working Method</div>
       <h2 class="section-title">AIM. ASSIGN. ASSESS. OWN.</h2>
-      <p class="section-copy">A practical discipline for using AI without outsourcing the thinking that matters.</p>
-      <p class="framework-note">This is the AI engagement framework: how you work with AI, request by request. How an engagement with this practice runs, from first conversation to independent operation, is the <a href="#engagement">seven-stage consulting method</a> below.</p>
+      <p class="section-copy">A practical discipline for using AI without outsourcing the thinking that&nbsp;matters.</p>
     </div>
     <div class="method-grid">
       <article class="method-card">
         <div class="method-num">01</div><div class="method-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
         <h3>AIM</h3>
-        <p>Start with the human objective. Decide what you are actually trying to understand, make, change, or solve before the tool enters the process.</p>
+        <p>Start with the human objective. Decide what you are actually trying to understand, make, change, or solve before the tool enters the&nbsp;process.</p>
         <div class="method-meta">Purpose · Context · Direction</div>
       </article>
       <article class="method-card">
         <div class="method-num">02</div><div class="method-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5V3M16 5V3M8 10h8M8 14h5"/></svg></div>
         <h3>ASSIGN</h3>
-        <p>Give the system a defined job. Set the role, relevant context, constraints, source material, and what a useful result needs to do.</p>
+        <p>Give the system a defined job. Set the role, relevant context, constraints, source material, and what a useful result needs to&nbsp;do.</p>
         <div class="method-meta">Role · Inputs · Constraints</div>
       </article>
       <article class="method-card">
         <div class="method-num">03</div><div class="method-icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7.5 10l1.7 1.7L12.5 8"/></svg></div>
         <h3>ASSESS</h3>
-        <p>Interrogate the output. Check evidence, assumptions, omissions, fit, consequences, and whether the result actually serves the original aim.</p>
+        <p>Interrogate the output. Check evidence, assumptions, omissions, fit, consequences, and whether the result actually serves the original&nbsp;aim.</p>
         <div class="method-meta">Evidence · Judgment · Fit</div>
       </article>
       <article class="method-card">
         <div class="method-num">04</div><div class="method-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg></div>
         <h3>OWN</h3>
-        <p>Keep the final judgment human. You decide what gets accepted, changed, rejected, published, implemented, or acted on.</p>
+        <p>Keep the final judgment human. You decide what gets accepted, changed, rejected, published, implemented, or acted&nbsp;on.</p>
         <div class="method-meta">Authorship · Integration · Accountability</div>
       </article>
     </div>
@@ -434,195 +475,46 @@ section[id]{scroll-margin-top:96px}
   </div>
 </section>
 
-<section class="advantage dotgrid">
-  <div class="wrap">
-    <div class="adv-head">
-      <div>
-        <div class="label">For Individuals and Organizations</div>
-        <h2 class="section-title">Turn AI from a black box into a working advantage.</h2>
-      </div>
-      <p class="section-copy">The work is not about chasing every new tool. It is about understanding what is useful, where it belongs, how to evaluate it, and how to build capability that actually transfers back to the person or organization.</p>
-    </div>
-    <div class="adv-grid">
-      <article class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24"><path d="M9.5 2A3.5 3.5 0 0 0 6 5.5v.6A3.5 3.5 0 0 0 4 9.5a3.5 3.5 0 0 0 1 6.1V17a3.5 3.5 0 0 0 3.5 3.5h1V2Z"/><path d="M14.5 2A3.5 3.5 0 0 1 18 5.5v.6a3.5 3.5 0 0 1 2 3.4 3.5 3.5 0 0 1-1 6.1V17a3.5 3.5 0 0 1-3.5 3.5h-1V2Z"/></svg></div>
-        <h3>Clarity</h3>
-        <p>Separate capability from hype. Understand what these systems do well, where they fail, and what questions should come before adoption.</p>
-      </article>
-      <article class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></div>
-        <h3>Strategy</h3>
-        <p>Identify real use cases, define the job AI should perform, and build workflows around actual value rather than novelty.</p>
-      </article>
-      <article class="adv-card">
-        <div class="adv-icon"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M15 20c.2-2.8 1.9-5 4.5-5.5"/></svg></div>
-        <h3>People</h3>
-        <p>Build confidence, judgment, and responsible adoption so the technology expands human capability instead of replacing the human process.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="svc-head">
-      <div class="label">Consulting Services</div>
-      <h2 class="section-title">Eight services. One practice.</h2>
-      <p class="section-copy">Every engagement begins with a conversation about your objectives. Scope, deliverables and estimates are defined in writing before work begins.</p>
-    </div>
-    <div class="svc-grid">
-      <article class="svc-card">
-        <div class="svc-num">01</div>
-        <h3>AI Strategy &amp; Advisory</h3>
-        <p>Helping clients understand AI capabilities, identify practical opportunities and make informed decisions about adoption.</p>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">02</div>
-        <h3>AI Readiness &amp; Workflow Assessment</h3>
-        <p>Identifying repetitive work, inefficiencies, bottlenecks, organizational challenges and opportunities for improvement.</p>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">03</div>
-        <h3>Digital Organization &amp; Knowledge Architecture</h3>
-        <p>Intelligent organizational systems: file and folder structures, naming conventions, knowledge bases, document management and information retrieval.</p>
-        <p class="svc-note">Includes the Digital Reset, a focused 90-minute working session.</p>
-        <a class="svc-link" href="digital-nomad.html">Digital Organization &rarr;</a>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">04</div>
-        <h3>AI Workspace Configuration &amp; Implementation</h3>
-        <p>Helping clients configure their own AI environments, projects, instructions, skills, knowledge resources and approved integrations.</p>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">05</div>
-        <h3>Workflow Optimization &amp; Selective Automation</h3>
-        <p>Simplifying processes, reducing repetitive work and implementing appropriate low-risk automation while preserving human oversight.</p>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">06</div>
-        <h3>AI Fluency, Coaching &amp; Training</h3>
-        <p>Individual coaching, introductory workshops, half-day and full-day team training, and customized educational programs.</p>
-        <p class="svc-note">The Mind Of Your Own&reg; AI Fluency course and workbook are currently in development.</p>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">07</div>
-        <h3>AI-Assisted Development &amp; Prototyping</h3>
-        <p>Practical application prototyping, website development and customized digital tools.</p>
-      </article>
-      <article class="svc-card">
-        <div class="svc-num">08</div>
-        <h3>Ongoing Advisory &amp; Support</h3>
-        <p>Optional follow-up consultations, troubleshooting, additional training and workflow refinement. No ongoing dependency or subscription required.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="apps dotgrid" id="applications">
-  <div class="wrap">
-    <div class="apps-head">
-      <div class="label">Understanding the Applications of AI</div>
-      <h2 class="section-title">Not everything needs to be automated to be improved.</h2>
-    </div>
-    <div class="apps-grid">
-      <div class="app-item"><h3>Knowledge augmentation</h3><p>Accessing, synthesizing and applying collective human knowledge.</p></div>
-      <div class="app-item"><h3>Cognitive augmentation</h3><p>Supporting reasoning, analysis, creativity and decision-making.</p></div>
-      <div class="app-item"><h3>Knowledge management</h3><p>Organizing, retrieving and applying personal or organizational information.</p></div>
-      <div class="app-item"><h3>Workflow optimization</h3><p>Improving how work gets done.</p></div>
-      <div class="app-item"><h3>Process automation</h3><p>Delegating appropriate repeatable tasks to technology.</p></div>
-      <div class="app-item"><h3>Capability development</h3><p>Teaching people to use AI effectively and independently.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="engagement" id="engagement">
   <div class="wrap eng-grid">
     <div class="eng-intro">
       <div class="label">How We Work Together</div>
       <h2 class="section-title">The seven-stage consulting method.</h2>
-      <p class="section-copy">This is how an engagement runs, from first conversation to independent operation. It works alongside AIM. ASSIGN. ASSESS. OWN., the framework for how you work with AI once the systems are in place.</p>
-      <a href="working-with-moyo.html" class="btn btn-outline">Working With Mind Of Your Own&reg;</a>
+      <p class="section-copy">This is how an engagement runs, from first conversation to independent operation. It works alongside AIM. ASSIGN. ASSESS. OWN., the framework for how you work with&nbsp;AI.</p><p class="section-copy">This is for larger projects. Training and single sessions are&nbsp;simpler.</p>
+      <a href="working-with-moyo.html" class="btn btn-outline">Before We Work Together</a>
     </div>
     <ol class="stages">
-      <li class="stage"><span class="stage-n">1</span><div><h3>Discovery</h3><p>Understand the client&rsquo;s objectives, challenges, existing systems and needs.</p></div></li>
-      <li class="stage"><span class="stage-n">2</span><div><h3>AI Readiness &amp; Workflow Assessment</h3><p>Identify inefficiencies, bottlenecks and opportunities.</p></div></li>
-      <li class="stage"><span class="stage-n">3</span><div><h3>Strategy &amp; Recommendations</h3><p>Present prioritized solutions, deliverables, estimated costs and measurable objectives.</p></div></li>
-      <li class="stage"><span class="stage-n">4</span><div><h3>Implementation</h3><p>Configure and develop agreed systems within client-owned environments.</p></div></li>
-      <li class="stage"><span class="stage-n">5</span><div><h3>Testing &amp; Validation</h3><p>Verify performance against agreed benchmarks and acceptance criteria.</p></div></li>
-      <li class="stage"><span class="stage-n">6</span><div><h3>Education &amp; Training</h3><p>Teach clients how to operate, maintain and adapt their systems.</p></div></li>
-      <li class="stage"><span class="stage-n">7</span><div><h3>Handoff &amp; Ongoing Advisory</h3><p>Deliver documentation, establish independent operation and provide optional continuing support.</p></div></li>
+      <li class="stage"><span class="stage-n">1</span><div><h3>Discovery</h3><p>Understand the client&rsquo;s objectives, challenges, existing systems and&nbsp;needs.</p></div></li>
+      <li class="stage"><span class="stage-n">2</span><div><h3>Education &amp; AI Fluency</h3><p>Prepare people first: how to think, question and judge for themselves when they work with&nbsp;AI.</p></div></li>
+      <li class="stage"><span class="stage-n">3</span><div><h3>AI Readiness &amp; Workflow&nbsp;Assessment</h3><p>Identify inefficiencies, bottlenecks and&nbsp;opportunities.</p></div></li>
+      <li class="stage"><span class="stage-n">4</span><div><h3>Strategy &amp; Recommendations</h3><p>Present prioritized solutions, deliverables, estimated costs and measurable&nbsp;objectives.</p></div></li>
+      <li class="stage"><span class="stage-n">5</span><div><h3>Implementation</h3><p>Configure and develop agreed systems within client-owned&nbsp;environments.</p></div></li>
+      <li class="stage"><span class="stage-n">6</span><div><h3>Testing &amp; Validation</h3><p>Verify performance against agreed benchmarks and acceptance&nbsp;criteria.</p></div></li>
+      <li class="stage"><span class="stage-n">7</span><div><h3>Training &amp; Handoff</h3><p>Teach clients to operate, maintain and adapt their systems, with documentation and optional continuing&nbsp;support.</p></div></li>
     </ol>
   </div>
 </section>
 
-<section class="philosophy" id="philosophy">
-  <div class="wrap phil-grid">
+<section class="practice dotgrid" id="practice">
+  <div class="wrap practice-grid">
     <div>
-      <div class="label">Governing Philosophy</div>
-      <h2 class="hi-mark">AI for HI</h2>
-      <p class="hi-sub">Artificial Intelligence for Human Intelligence.</p>
-      <p class="phil-copy">Artificial intelligence should enhance human capability, not replace human judgment.</p>
-      <div class="chip-label phil-label">Empowerment, Not Dependency</div>
-      <p class="phil-copy">Our objective is not to make you dependent on artificial intelligence or on our consulting services. It is to help you develop the knowledge, skills and systems to operate independently.</p>
-      <p class="phil-copy">We optimize before we automate, preserve human oversight and place education at the center of implementation.</p>
-      <p class="hi-close">The better it works, the less dependent you become on it.</p>
-      <p class="hi-close">We help you build capability, not dependency.</p>
+      <div class="label">The Practice</div>
+      <h2 class="section-title">An independent consulting practice, built around your&nbsp;work.</h2>
+      <p class="section-copy">Mind Of Your Own&reg; provides practical, human-centered AI consulting, workflow development, digital organization and&nbsp;education.</p>
+      <div class="practice-links cta-row">
+        <a href="working-with-moyo.html" class="btn btn-outline">Before We Work Together</a>
+        <a href="#services" class="btn btn-outline">See the Services</a>
+      </div>
     </div>
-    <ul class="signal-list principles">
-      <li class="signal-item">Increase human agency, not dependency.</li>
-      <li class="signal-item">Optimize before automating.</li>
-      <li class="signal-item">Automate selectively.</li>
-      <li class="signal-item">Preserve human judgment and oversight.</li>
-      <li class="signal-item">Develop independent human capability.</li>
-      <li class="signal-item">Help clients become capable of operating their own systems.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="tracks">
-  <div class="wrap">
-    <div class="tracks-head">
-      <div class="label">The Framework</div>
-      <div class="tracks-kicker">Four tracks. Start where you are.</div>
-      <div class="tracks-sub">Practical paths. Real progress. Greater agency.</div>
-    </div>
-    <div class="track-grid">
-      <article class="track-card">
-        <img class="track-bg" width="900" height="1125" src="images/web/Ablockbckgrnd.webp" alt="" loading="lazy" decoding="async">
-        <div class="track-content">
-          <div class="track-letter">A</div>
-          <h3>AI Fluency</h3>
-          <p>Practical grounding. What these tools are, what they aren't, and how to use them well.</p>
-          <div class="track-meta"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><div class="rule"></div><div class="words">Knowledge<br>Perspective<br>Clarity</div></div>
-        </div>
-      </article>
-      <article class="track-card">
-        <img class="track-bg" width="900" height="1125" src="images/web/Bblockbckgrnd.webp" alt="" loading="lazy" decoding="async">
-        <div class="track-content">
-          <div class="track-letter">B</div>
-          <h3>Human Agency</h3>
-          <p>Discernment, authorship, judgment, identity, and staying in charge with machine collaboration.</p>
-          <div class="track-meta"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div class="rule"></div><div class="words">Skills<br>Confidence<br>Ownership</div></div>
-        </div>
-      </article>
-      <article class="track-card">
-        <img class="track-bg" width="900" height="1125" src="images/web/Cblockbckgrnd.webp" alt="" loading="lazy" decoding="async">
-        <div class="track-content">
-          <div class="track-letter">C</div>
-          <h3>The Next Chapter</h3>
-          <p>Work and role transition. Preparing your next steps with modern tools.</p>
-          <div class="track-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#6f8ded" stroke="none"/></svg><div class="rule"></div><div class="words">Context<br>Application<br>Impact</div></div>
-        </div>
-      </article>
-      <article class="track-card">
-        <img class="track-bg" width="900" height="1125" src="images/web/Dblockbckgrnd.webp" alt="" loading="lazy" decoding="async">
-        <div class="track-content">
-          <div class="track-letter">D</div>
-          <h3>Implementation</h3>
-          <p>Hands-on support for individuals and organizations moving from experimentation to real implementation.</p>
-          <div class="track-meta"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><div class="rule"></div><div class="words">People<br>Systems<br>Progress</div></div>
-        </div>
-      </article>
+    <div>
+      <div class="chip-group">
+        <div class="chip-label">Who the practice serves</div>
+        <p class="plainlist">Independent professionals, small businesses, nonprofit organizations, creative professionals and organizations, and small&nbsp;teams.</p>
+      </div>
+      <div class="chip-group">
+        <div class="chip-label">How engagements run</div>
+        <p class="plainlist">Remote, on-site in New York City, or&nbsp;hybrid.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -630,13 +522,13 @@ section[id]{scroll-margin-top:96px}
 <section class="ai-cta" id="work-with-me">
   <div class="ai-cta-inner">
     <div class="label">Ready to begin?</div>
-    <h2>Build capability without giving away authorship.</h2>
-    <p>Practical AI fluency, human judgment, and implementation support for individuals and organizations.</p>
+    <h2>Build capability without giving away&nbsp;authorship.</h2>
+    <p>Practical AI fluency, human judgment, and implementation support for individuals and&nbsp;organizations.</p>
     <div class="cta-row">
       <a href="#" class="btn btn-fill" data-contact-modal="ai-consulting">Request an Introductory Conversation →</a>
-      <a href="working-with-moyo.html" class="btn btn-outline">How We Work Together</a>
+      <a href="working-with-moyo.html" class="btn btn-outline">Before We Work Together</a>
     </div>
-    <p class="cta-note">The introductory conversation covers your objectives and whether this practice fits the work. Please keep initial messages free of confidential information, passwords, financial account details and sensitive business records. Scope, confidentiality, agreements and professional boundaries are covered on the <a href="working-with-moyo.html">Working With Mind Of Your Own&reg;</a> page.</p>
+    <p class="cta-note">The introductory conversation covers your objectives and whether this practice fits the work. Please keep initial messages free of confidential information, passwords, financial account details and sensitive business records. Scope, confidentiality, agreements and professional boundaries are covered on the <a href="working-with-moyo.html">Before We Work Together</a> page.</p>
   </div>
 </section>
 
