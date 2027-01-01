@@ -4,6 +4,32 @@
   command = "sh build.sh"
   publish = "dist"
 
+# Coaching + Conversation became Coaching. Old links and bookmarks keep working.
+[[redirects]]
+  from = "/coaching-conversation"
+  to = "/coaching.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/coaching-conversation.html"
+  to = "/coaching.html"
+  status = 301
+  force = true
+
+# The Survival Guide is unpublished until it is finished. Temporary, so the address can return.
+[[redirects]]
+  from = "/guide"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/guide.html"
+  to = "/"
+  status = 302
+  force = true
+
 # Second layer: if any of these paths ever reached the deploy, they still return 404.
 [[redirects]]
   from = "/_archive"

@@ -6,29 +6,24 @@
   // ── NAV CONTENT (single source, desktop bar + mobile drawer both read this) ──
   var nav = [
     { label: 'Home', href: root + 'index.html' },
-    { label: 'Consulting', href: '#', children: [
+    { label: 'Consulting', children: [
         { label: 'AI Consulting', href: root + 'ai-consulting.html' },
         { label: 'Digital Organization', href: root + 'digital-nomad.html' },
-        { label: 'Coaching + Conversation', href: root + 'coaching-conversation.html' },
-        { label: 'Working With MOYO', href: root + 'working-with-moyo.html' }
+        { label: 'Coaching + Conversation', href: root + 'coaching.html' }
     ]},
-    { label: 'Podcast', href: root + 'podcast.html' },
-    { label: 'Interviews', href: root + 'index.html#work' },
-    { label: 'Publications', href: '#', children: [
+    { label: 'Publications', children: [
         { label: 'Mind Of Your Own', href: root + 'book.html' },
-        { label: 'Survival Guide for Democracy', href: root + 'writing.html?lane=systems' },
         { label: 'Writing', href: root + 'writing.html' }
     ]},
-    { label: 'NLP & Influences', href: root + 'about.html' },
     { label: 'About', href: root + 'about.html' }
   ];
 
   function buildDesktopLinks() {
-    return nav.map(function (item) {
+    return nav.map(function (item, i) {
       if (item.children) {
         return '<div class="dn-item dn-has-dd">' +
-          '<a href="' + item.href + '" class="dn-link dn-parent">' + item.label + ' <span class="dn-chevron">&#9662;</span></a>' +
-          '<div class="dn-dd">' +
+          '<button type="button" class="dn-link dn-parent" aria-expanded="false" aria-controls="dnMenu' + i + '">' + item.label + ' <span class="dn-chevron" aria-hidden="true">&#9662;</span></button>' +
+          '<div class="dn-dd" id="dnMenu' + i + '">' +
           item.children.map(function (child) {
             return '<a href="' + child.href + '" class="dn-dd-link">' + child.label + '</a>';
           }).join('') +
@@ -42,8 +37,10 @@
   function buildMobileLinks() {
     var links = [];
     nav.forEach(function (item) {
-      var parentClass = item.children ? 'ch-link ch-parent-link' : 'ch-link';
-      links.push('<a href="' + item.href + '" class="' + parentClass + '">' + item.label + (item.children ? ' <span class="ch-chevron">&#9662;</span>' : '') + '</a>');
+      // A parent has no page of its own, so it is a heading here, not a link.
+      links.push(item.children
+        ? '<span class="ch-link ch-parent-link">' + item.label + '</span>'
+        : '<a href="' + item.href + '" class="ch-link">' + item.label + '</a>');
       if (item.children) {
         item.children.forEach(function (child) {
           links.push('<a href="' + child.href + '" class="ch-link ch-sub-link">' + child.label + '</a>');
@@ -71,7 +68,8 @@
       font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.82);
       text-decoration: none; white-space: nowrap;
     }
-    .dn-link:hover { color: #4169E1; }
+    .dn-link:hover { color: #8fa3e6; }
+    button.dn-link { background: none; border: 0; padding: 0; margin: 0; line-height: inherit; cursor: pointer; }
     .nav-right { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 
     /* Dropdown — "The Work" */
@@ -82,15 +80,26 @@
       border-top: 2px solid #4169E1;
       min-width: 240px; z-index: 9100; padding: 6px 0;
     }
-    .dn-has-dd:hover .dn-dd { display: block; }
+    .dn-has-dd:hover .dn-dd, .dn-has-dd.is-open .dn-dd { display: block; }
+    .dn-has-dd.is-dismissed .dn-dd { display: none; }
+    .site-nav a:focus-visible, .site-nav button:focus-visible, .ch-panel a:focus-visible, .ch-panel button:focus-visible {
+      outline: 2px solid #8fa3e6; outline-offset: 3px;
+    }
+    .skip-link {
+      position: fixed; top: 10px; left: 10px; z-index: 10001; padding: 12px 18px;
+      background: #fff; color: #000; border-radius: 4px; text-decoration: none;
+      font-family: var(--font-body, 'Inter', sans-serif); font-size: 14px; font-weight: 600;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; outline: 3px solid #4169E1; outline-offset: 2px; }
+    main:focus { outline: none; }
     .ch-parent-link { font-weight: 600; }
-    .ch-chevron { font-size: 0.65em; opacity: 0.55; margin-left: 3px; }
     .ch-link.ch-sub-link {
       padding-left: 0;
       padding-top: 4px;
       padding-bottom: 4px;
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.52);
+      color: rgba(255,255,255,0.72);
       font-weight: 400;
     }
     .ch-link.ch-sub-link::before {
@@ -116,12 +125,7 @@
       color: #fff;
     }
     .dn-dd-link:last-child { border-bottom: none; }
-    .dn-dd-link:hover { color: #4169E1; background: rgba(65,105,225,0.08); }
-    .nav-search-btn {
-      background: none; border: none; color: rgba(255,255,255,0.7); cursor: pointer;
-      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
-    }
-    .nav-search-btn:hover { color: #fff; }
+    .dn-dd-link:hover { color: #8fa3e6; background: rgba(65,105,225,0.08); }
     .nav-cta {
       display: inline-block; padding: 11px 22px; background: #4169E1; color: #fff;
       text-decoration: none; font-family: var(--font-body, 'Inter', sans-serif);
@@ -157,12 +161,16 @@
       background: #000000; border-left: 1px solid rgba(255,255,255,0.1);
       color: #fff; z-index: 9999;
       transform: translateX(100%);
-      transition: transform .28s cubic-bezier(.4,0,.2,1);
+      transition: transform .28s cubic-bezier(.4,0,.2,1), visibility 0s .28s; visibility: hidden;
       padding: 90px 30px 30px;
       overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,.4);
       display: none; flex-direction: column;
     }
-    .ch-panel.is-open { transform: translateX(0); }
+    .ch-panel.is-open { transform: translateX(0); visibility: visible; transition-delay: 0s; }
+    .ch-close {
+      position: absolute; top: 18px; right: 18px; width: 44px; height: 44px;
+      background: none; border: 0; color: #fff; font-size: 28px; line-height: 1; cursor: pointer;
+    }
     .ch-link {
       display: block; width: 100%; padding: 13px 0;
       color: #fff; text-decoration: none;
@@ -170,7 +178,7 @@
       font-size: 0.86rem; font-weight: 500;
       transition: color .15s;
     }
-    .ch-link:hover { color: #4169E1; }
+    a.ch-link:hover { color: #8fa3e6; }
     .ch-cta {
       margin-top: 24px; text-align: center;
       display: block; padding: 14px; background: #4169E1; color: #fff;
@@ -178,7 +186,7 @@
     }
 
     @media (max-width: 1080px) {
-      .desktop-nav, .nav-search-btn, .nav-cta.desktop-only { display: none; }
+      .desktop-nav, .nav-cta.desktop-only { display: none; }
       .ch-btn { display: flex; }
       .ch-panel { display: flex; }
       .site-nav { padding: 0 20px; min-height: 68px; }
@@ -249,9 +257,9 @@
     .nl-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 10000;
       display: flex; align-items: center; justify-content: center; padding: 20px;
-      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s;
     }
-    .nl-overlay.is-open { opacity: 1; pointer-events: auto; }
+    .nl-overlay.is-open { opacity: 1; visibility: visible; transition-delay: 0s; pointer-events: auto; }
     .nl-modal {
       background: #000; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px;
       max-width: 420px; width: 100%; padding: 40px 32px 32px; position: relative;
@@ -284,7 +292,7 @@
     .nl-modal-form button:hover { background: #5a7fff; }
     .nl-modal-form button:focus-visible { outline: 2px solid #8fa3e6; outline-offset: 2px; }
     .nl-modal-form button:disabled { opacity: 0.6; cursor: default; }
-    .nl-modal-privacy { font-size: 12px; color: rgba(255,255,255,0.45); margin: 16px 0 0; font-family: var(--font-body, 'Inter', sans-serif); }
+    .nl-modal-privacy { font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.78); margin: 16px 0 0; font-family: var(--font-body, 'Inter', sans-serif); }
     .nl-modal-message { font-size: 13.5px; margin-top: 16px; font-family: var(--font-body, 'Inter', sans-serif); }
     .nl-modal-message.is-error { color: #ff8a8a; }
     .nl-modal-message.is-success { color: #8fa3e6; font-weight: 600; }
@@ -300,10 +308,10 @@
       background: rgba(0,0,0,0.88);
       display: flex; align-items: center; justify-content: center;
       padding: 20px;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.22s ease;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0s 0.22s;
     }
-    .cm-overlay.is-open { opacity: 1; pointer-events: all; }
+    .cm-overlay.is-open { opacity: 1; visibility: visible; transition-delay: 0s; pointer-events: all; }
     .cm-box {
       position: relative; width: 100%; max-width: 540px;
       background: #0b0b10; border: 1px solid rgba(255,255,255,0.10);
@@ -321,7 +329,7 @@
     .cm-accent-teal { background: #3ecdc4; }
     .cm-close {
       position: absolute; top: 16px; right: 18px;
-      background: none; border: none; color: rgba(255,255,255,0.4);
+      background: none; border: none; color: rgba(255,255,255,0.72);
       font-size: 22px; cursor: pointer; line-height: 1; padding: 4px 8px;
       font-family: var(--font-body,'Inter',sans-serif);
       transition: color 0.15s;
@@ -345,10 +353,10 @@
     .cm-form-inner.is-active { display: block; }
     .cm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
     .cm-field { margin-bottom: 16px; }
-    .cm-field label {
+    .cm-field label, .cm-field .cm-group-label {
       display: block; font-family: var(--font-label,'Oswald',sans-serif);
       font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em;
-      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      text-transform: uppercase; color: rgba(255,255,255,0.72);
       margin-bottom: 7px;
     }
     .cm-field input[type="text"],
@@ -371,6 +379,12 @@
       font-size: 13.5px; color: rgba(255,255,255,0.75);
       font-family: var(--font-body,'Inter',sans-serif); cursor: pointer;
     }
+    /* .cm-field label (small caps heading) must not restyle option labels */
+    .cm-field label.cm-radio, .cm-field label.cm-check {
+      display: flex; margin: 0; font-family: var(--font-body,'Inter',sans-serif); font-size: 13.5px; font-weight: 400;
+      letter-spacing: normal; text-transform: none; color: rgba(255,255,255,0.84);
+    }
+    .cm-check input, .cm-radio input { flex-shrink: 0; }
     .cm-radio input, .cm-check input { accent-color: #4169E1; width: 15px; height: 15px; cursor: pointer; }
     .cm-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding-top: 4px; }
     .cm-hidden { display: none; }
@@ -390,6 +404,18 @@
     .cm-status.is-success { color: #8fa3e6; font-weight: 600; }
     .cm-status.is-error { color: #ff8a8a; }
 
+    .cm-field input[aria-invalid="true"], .cm-field textarea[aria-invalid="true"] { border-color: #ff8a8a; }
+    .cm-field input:focus-visible, .cm-field textarea:focus-visible, .cm-radio input:focus-visible, .cm-check input:focus-visible,
+    .cm-submit:focus-visible, .cm-close:focus-visible { outline: 2px solid #8fa3e6; outline-offset: 2px; }
+    .cm-field .cm-req { text-transform: none; letter-spacing: 0.04em; font-weight: 500; }
+    .cm-privacy a, .nl-modal-privacy a, .sf-privacy a { color: #8fa3e6; }
+    .sf-privacy { font-family: var(--font-body, 'Inter', sans-serif); font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.78); margin: 0; width: 100%; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .ch-panel, .ch-overlay, .nl-overlay, .nl-modal, .cm-overlay, .cm-box { transition: none !important; }
+    }
+
     @media (max-width: 560px) {
       .cm-box { padding: 40px 24px 32px; }
       .cm-row { grid-template-columns: 1fr; }
@@ -403,24 +429,29 @@
 
   // ── BUILD NAV HTML ────────────────────────────────────────
   var navHTML =
-    '<div class="site-nav">' +
-      '<div class="nav-logo"><a href="' + root + 'index.html"><img src="' + root + 'images/moyo-wordmark-white.png" alt="MOYO - Mind Of Your Own"></a></div>' +
+    '<header class="site-nav">' +
+      '<div class="nav-logo"><a href="' + root + 'index.html"><img src="' + root + 'images/web/moyo-wordmark-white.webp" width="540" height="68" alt="Mind Of Your Own, home"></a></div>' +
       '<nav class="desktop-nav" aria-label="Primary">' + buildDesktopLinks() + '</nav>' +
       '<div class="nav-right">' +
-        '<button class="nav-search-btn" type="button" aria-label="Search" title="Search (coming soon)">' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
-        '</button>' +
         '<a href="#" class="nav-cta desktop-only" data-contact-modal="general">Get Started</a>' +
       '</div>' +
       '<button class="ch-btn" id="chBtn" aria-label="Open menu" aria-expanded="false" aria-controls="chPanel">' +
         '<span class="ch-icon" aria-hidden="true"></span>' +
       '</button>' +
-    '</div>' +
+    '</header>' +
     '<div class="ch-overlay" id="chOverlay"></div>' +
-    '<nav class="ch-panel" id="chPanel" aria-label="Mobile navigation">' +
+    '<nav class="ch-panel" id="chPanel" aria-label="Mobile">' +
+      '<button type="button" class="ch-close" id="chClose" aria-label="Close menu">&times;</button>' +
       buildMobileLinks() +
       '<a href="#" class="ch-cta" data-contact-modal="general">Get Started</a>' +
     '</nav>';
+
+  var mainEl = document.querySelector('main');
+  if (mainEl) {
+    if (!mainEl.id) mainEl.id = 'main';
+    mainEl.setAttribute('tabindex', '-1');
+    navHTML = '<a class="skip-link" href="#' + mainEl.id + '">Skip to content</a>' + navHTML;
+  }
 
   var navWrapper = document.createElement('div');
   navWrapper.innerHTML = navHTML;
@@ -434,14 +465,13 @@
     '<footer class="site-footer">' +
       '<div class="sf-grid">' +
         '<div class="sf-brand">' +
-          '<img src="' + root + 'images/moyo-wordmark-white.png" alt="Mind Of Your Own">' +
+          '<img src="' + root + 'images/web/moyo-wordmark-white.webp" width="540" height="68" alt="Mind Of Your Own">' +
           '<span class="sf-tagline">A more conscious world is possible.</span>' +
         '</div>' +
         '<div class="sf-links">' +
           '<a href="mailto:info@mindofyourown.com">Contact</a>' +
-          '<a href="#" id="footerNewsletterLink">Newsletter</a>' +
-          '<a href="#" title="Not yet published">Privacy</a>' +
-          '<a href="#" title="Not yet published">Terms</a>' +
+          '<a href="#newsletter" data-newsletter-modal>Newsletter</a>' +
+          '<a href="' + root + 'privacy.html">Privacy</a>' +
         '</div>' +
         '<div class="sf-right" id="newsletter">' +
           '<span class="sf-loop-label">Stay in the loop.</span>' +
@@ -458,7 +488,7 @@
       '<a href="https://www.facebook.com/mindofyourownofficial" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>' +
       '<a href="https://www.tiktok.com/@mindofyourown" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>' +
     '</div>' +
-    '<div class="sf-bottom">&copy; 2026 Mind Of Your Own&reg;. Fairfield &amp; Co. LLC</div>' +
+    '<div class="sf-bottom">&copy; 2026 Mind Of Your Own&reg;. Fairfield and Company, LLC</div>' +
     '</footer>' +
     '<div class="nl-overlay" id="nlOverlay">' +
       '<div class="nl-modal" id="nlModal" role="dialog" aria-modal="true" aria-labelledby="nlModalTitle">' +
@@ -468,7 +498,7 @@
           '<input type="email" id="nlModalEmail" placeholder="Your email" aria-label="Email address" required>' +
           '<button type="submit" id="nlModalSubmit">Join</button>' +
         '</form>' +
-        '<p class="nl-modal-privacy" id="nlModalPrivacy">Free to join. Unsubscribe anytime.</p>' +
+        '<p class="nl-modal-privacy" id="nlModalPrivacy">Free to join. Your email goes to the Mind Of Your Own&reg; mailing list (Mailchimp). Unsubscribe anytime. <a href="' + root + 'privacy.html">Privacy</a></p>' +
         '<div class="nl-modal-message" id="nlModalMessage" role="status" aria-live="polite"></div>' +
       '</div>' +
     '</div>';
@@ -496,11 +526,67 @@
     });
     document.head.appendChild(s);
   })();
-  // ── METRICOOL TRACKER ───────────────────────────────────
-  (function(){
-    function loadScript(a){var b=document.getElementsByTagName('head')[0],c=document.createElement('script');c.type='text/javascript',c.src='https://tracker.metricool.com/resources/be.js',c.onreadystatechange=a,c.onload=a,b.appendChild(c)}
-    loadScript(function(){beTracker.t({hash:'7ad1598b115b8e4998488f0095f44bd5'})});
-  })();
+  var skip = document.querySelector('.skip-link');
+  if (skip) skip.addEventListener('click', function (e) {
+    e.preventDefault();
+    mainEl.focus();
+    mainEl.scrollIntoView();
+  });
+
+  // ── KEYBOARD HELPERS ──────────────────────────────────────
+  function focusableIn(box) {
+    return Array.prototype.filter.call(
+      box.querySelectorAll('a[href], button, input, textarea, [tabindex]:not([tabindex="-1"])'),
+      function (el) { return !el.disabled && el.offsetParent !== null; }
+    );
+  }
+  // Keeps Tab inside an open dialog or drawer.
+  function trapTab(e, box) {
+    if (e.key !== 'Tab') return;
+    var f = focusableIn(box);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+  }
+
+  // ── DESKTOP DROPDOWNS: hover, click, touch and keyboard ───
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll('.dn-has-dd'));
+  function setDropdown(dd, open) {
+    dd.classList.toggle('is-open', open);
+    dd.querySelector('.dn-parent').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  dropdowns.forEach(function (dd) {
+    var parent = dd.querySelector('.dn-parent');
+    // Mouse: hover opens. Touch and keyboard: the button toggles.
+    dd.addEventListener('pointerenter', function (e) {
+      dd.classList.remove('is-dismissed');
+      if (e.pointerType === 'mouse') setDropdown(dd, true);
+    });
+    dd.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') setDropdown(dd, false);
+    });
+    parent.addEventListener('click', function (e) {
+      var byMouse = e.detail > 0 && e.pointerType === 'mouse';
+      var open = byMouse || !dd.classList.contains('is-open');
+      dropdowns.forEach(function (o) { if (o !== dd) setDropdown(o, false); });
+      dd.classList.toggle('is-dismissed', !open);
+      setDropdown(dd, open);
+    });
+    dd.addEventListener('focusout', function (e) {
+      if (!dd.contains(e.relatedTarget)) setDropdown(dd, false);
+    });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('is-open')) {
+        parent.focus();
+        dd.classList.add('is-dismissed');
+        setDropdown(dd, false);
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    dropdowns.forEach(function (dd) { if (!dd.contains(e.target)) setDropdown(dd, false); });
+  });
 
   // ── WIRE UP MOBILE DRAWER ─────────────────────────────────
   var btn = document.getElementById('chBtn');
@@ -512,13 +598,18 @@
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     btn.setAttribute('aria-expanded', 'true');
+    document.getElementById('chClose').focus();
   }
   function closeNav() {
+    if (!panel.classList.contains('is-open')) return;
     panel.classList.remove('is-open');
     overlay.classList.remove('is-open');
     document.body.style.overflow = '';
     btn.setAttribute('aria-expanded', 'false');
+    btn.focus();
   }
+  document.getElementById('chClose').addEventListener('click', closeNav);
+  panel.addEventListener('keydown', function (e) { trapTab(e, panel); });
 
   btn.addEventListener('click', function () {
     btn.getAttribute('aria-expanded') === 'true' ? closeNav() : openNav();
@@ -624,14 +715,7 @@
   var nlSubmit = document.getElementById('nlModalSubmit');
   var nlPrivacy = document.getElementById('nlModalPrivacy');
   var nlMessage = document.getElementById('nlModalMessage');
-  var nlTrigger = document.getElementById('footerNewsletterLink');
   var nlLastFocused = null;
-
-  function nlFocusable() {
-    return Array.prototype.slice.call(
-      nlModal.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])')
-    ).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
-  }
 
   function nlKeydown(e) {
     if (e.key === 'Escape') {
@@ -639,26 +723,14 @@
       closeModal();
       return;
     }
-    if (e.key === 'Tab') {
-      var f = nlFocusable();
-      if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
+    trapTab(e, nlModal);
   }
 
   function openModal() {
     nlLastFocused = document.activeElement;
     nlOverlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    var f = nlFocusable();
-    if (f.length) f[0].focus();
+    (nlForm.style.display === 'none' ? nlClose : nlEmail).focus();
     document.addEventListener('keydown', nlKeydown);
   }
 
@@ -671,12 +743,11 @@
     }
   }
 
-  if (nlTrigger) {
-    nlTrigger.addEventListener('click', function (e) {
-      e.preventDefault();
-      openModal();
-    });
-  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-newsletter-modal]')) return;
+    e.preventDefault();
+    openModal();
+  });
   if (nlClose) nlClose.addEventListener('click', closeModal);
   if (nlOverlay) {
     nlOverlay.addEventListener('click', function (e) {
@@ -746,8 +817,8 @@
           '<h2 class="cm-hed">Let\u2019s talk AI.</h2>' +
           '<p class="cm-notice">Request an introductory conversation. Please don\u2019t include confidential information, passwords, financial account details or sensitive business records in this form.</p>' +
           '<div class="cm-row">' +
-            '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
-            '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
+            '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
+            '<div class="cm-field"><label>Email <span class="cm-req">(required)</span></label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>' +
           '</div>' +
           '<div class="cm-field"><label>I am a</label>' +
             '<div class="cm-radio-row">' +
@@ -756,19 +827,19 @@
             '</div>' +
           '</div>' +
           '<div class="cm-field"><label>What are you working on?</label><textarea name="message" rows="4" placeholder="Tell me what\u2019s going on. No need to be formal."></textarea></div>' +
-          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time. <a href="' + root + 'privacy.html">Privacy</a></p></div>' +
           '<button class="cm-submit" type="button" data-cm-submit>Send My Inquiry \u2192</button>' +
-          '<div class="cm-status" role="status"></div>' +
+          '<div class="cm-status" role="status" aria-live="polite"></div>' +
         '</div>' +
 
-        // Digital Nomad
+        // Digital Organization (internal key, form name and Mailchimp tag stay 'digital-nomad')
         '<div class="cm-form-inner" id="cmf-digital-nomad">' +
           '<div class="cm-accent-bar cm-accent-teal"></div>' +
-          '<p class="cm-eyebrow cm-eyebrow-teal">Digital Nomad &mdash; Work With Me</p>' +
+          '<p class="cm-eyebrow cm-eyebrow-teal">Digital Organization &mdash; Work With Me</p>' +
           '<h2 class="cm-hed">Let\u2019s get organized.</h2>' +
           '<div class="cm-row">' +
-            '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
-            '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
+            '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
+            '<div class="cm-field"><label>Email <span class="cm-req">(required)</span></label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>' +
           '</div>' +
           '<div class="cm-field"><label>Platform</label>' +
             '<div class="cm-radio-row">' +
@@ -787,9 +858,9 @@
             '</div>' +
           '</div>' +
           '<div class="cm-field"><label>Tell me about your situation</label><textarea name="message" rows="3" placeholder="What\u2019s the biggest pain point right now?"></textarea></div>' +
-          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time. <a href="' + root + 'privacy.html">Privacy</a></p></div>' +
           '<button class="cm-submit cm-submit-teal" type="button" data-cm-submit>Send My Inquiry \u2192</button>' +
-          '<div class="cm-status" role="status"></div>' +
+          '<div class="cm-status" role="status" aria-live="polite"></div>' +
         '</div>' +
 
         // General
@@ -798,13 +869,13 @@
           '<p class="cm-eyebrow">Get Started</p>' +
           '<h2 class="cm-hed">Let\u2019s connect.</h2>' +
           '<div class="cm-row">' +
-            '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
-            '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
+            '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
+            '<div class="cm-field"><label>Email <span class="cm-req">(required)</span></label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>' +
           '</div>' +
           '<div class="cm-field"><label>What\u2019s on your mind?</label><textarea name="message" rows="3" placeholder="No need to be formal."></textarea></div>' +
-          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time. <a href="' + root + 'privacy.html">Privacy</a></p></div>' +
           '<button class="cm-submit" type="button" data-cm-submit>Send \u2192</button>' +
-          '<div class="cm-status" role="status"></div>' +
+          '<div class="cm-status" role="status" aria-live="polite"></div>' +
         '</div>' +
 
         // Book
@@ -814,24 +885,24 @@
           '<h2 class="cm-hed">Get notified when it drops.</h2>' +
           '<p class="cm-sub">The full framework. In development now.</p>' +
           '<div class="cm-row">' +
-            '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
-            '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
+            '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
+            '<div class="cm-field"><label>Email <span class="cm-req">(required)</span></label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>' +
           '</div>' +
-          '<p class="cm-privacy">Submitting adds your name and email to the Mind Of Your Own&reg; mailing list (Mailchimp) so I can tell you when the book is available. You can unsubscribe at any time.</p>' +
+          '<p class="cm-privacy">Submitting adds your name and email to the Mind Of Your Own&reg; mailing list (Mailchimp) so I can tell you when the book is available. You can unsubscribe at any time. <a href="' + root + 'privacy.html">Privacy</a></p>' +
           '<button class="cm-submit" type="button" data-cm-submit>Notify Me \u2192</button>' +
-          '<div class="cm-status" role="status"></div>' +
+          '<div class="cm-status" role="status" aria-live="polite"></div>' +
         '</div>' +
 
-        // Coaching + Conversation
+        // Coaching
         '<div class="cm-form-inner" id="cmf-coaching">' +
           '<div class="cm-accent-bar cm-accent-blue"></div>' +
-          '<p class="cm-eyebrow">C.T. Holland \u2014 Coaching + Conversation</p>' +
+          '<p class="cm-eyebrow">Christofer Holland \u2014 Coaching + Conversation</p>' +
           '<h2 class="cm-hed">Let\u2019s talk.</h2>' +
           '<div class="cm-row">' +
-            '<div class="cm-field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>' +
-            '<div class="cm-field"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>' +
+            '<div class="cm-field"><label>Name <span class="cm-req">(required)</span></label><input type="text" name="name" autocomplete="name" placeholder="Your name" required></div>' +
+            '<div class="cm-field"><label>Email <span class="cm-req">(required)</span></label><input type="email" name="email" autocomplete="email" placeholder="your@email.com" required></div>' +
           '</div>' +
-          '<div class="cm-field"><label>I\u2019m interested in</label>' +
+          '<div class="cm-field"><label>Session type</label>' +
             '<div class="cm-radio-row">' +
               '<label class="cm-radio"><input type="radio" name="session-type" value="Coaching"> Coaching</label>' +
               '<label class="cm-radio"><input type="radio" name="session-type" value="Conversation"> Conversation</label>' +
@@ -839,9 +910,9 @@
             '</div>' +
           '</div>' +
           '<div class="cm-field"><label>What\u2019s bringing you here?</label><textarea name="message" rows="4" placeholder="No agenda required. Tell me what\u2019s on your mind, or leave this blank."></textarea></div>' +
-          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time.</p></div>' +
+          '<div class="cm-field"><label class="cm-check"><input type="checkbox" name="newsletter-optin" data-consent> Also send me occasional updates from Mind Of Your Own&reg;. Optional.</label><p class="cm-privacy">Your name, email and message are sent through Netlify Forms and delivered to me by email so I can respond. Your email is added to the Mind Of Your Own&reg; mailing list (Mailchimp) only if you check this box. You can unsubscribe at any time. <a href="' + root + 'privacy.html">Privacy</a></p></div>' +
           '<button class="cm-submit" type="button" data-cm-submit>Send \u2192</button>' +
-          '<div class="cm-status" role="status"></div>' +
+          '<div class="cm-status" role="status" aria-live="polite"></div>' +
         '</div>' +
 
       '</div>' +
@@ -849,7 +920,33 @@
 
   document.body.insertAdjacentHTML('beforeend', contactModalHTML);
 
+  // Connect every visible label to its field, and every radio/checkbox set to its group label.
+  document.querySelectorAll('#cmOverlay .cm-form-inner').forEach(function (form) {
+    var hed = form.querySelector('.cm-hed');
+    hed.id = form.id + '-title';
+    form.querySelectorAll('.cm-field').forEach(function (field, i) {
+      var label = field.querySelector('label:not(.cm-check):not(.cm-radio)');
+      if (!label) return;
+      var group = field.querySelector('.cm-radio-row, .cm-check-grid');
+      var control = field.querySelector('input[type="text"], input[type="email"], textarea');
+      if (group) {
+        var span = document.createElement('span');
+        span.className = 'cm-group-label';
+        span.id = form.id + '-g' + i;
+        span.innerHTML = label.innerHTML;
+        label.replaceWith(span);
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-labelledby', span.id);
+      } else if (control) {
+        control.id = form.id + '-' + control.name;
+        label.htmlFor = control.id;
+      }
+    });
+  });
+
   var cmOverlay = document.getElementById('cmOverlay');
+  var cmBox = cmOverlay.querySelector('.cm-box');
+  var cmLastFocused = null;
   var cmClose = document.getElementById('cmClose');
   var cmCurrentType = null;
 
@@ -885,7 +982,10 @@
     target.querySelector('.cm-status').className = 'cm-status';
     var btn = target.querySelector('[data-cm-submit]');
     if (btn) { btn.disabled = false; btn.textContent = btn.getAttribute('data-original-text') || btn.textContent; }
+    target.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
     cmCurrentType = type;
+    cmLastFocused = document.activeElement;
+    cmOverlay.setAttribute('aria-labelledby', target.id + '-title');
     cmOverlay.classList.add('is-open');
     cmOverlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -899,11 +999,20 @@
     cmOverlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     cmCurrentType = null;
+    if (cmLastFocused && cmLastFocused.focus) cmLastFocused.focus();
   }
 
   cmClose.addEventListener('click', closeContactModal);
   cmOverlay.addEventListener('click', function(e) { if (e.target === cmOverlay) closeContactModal(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && cmOverlay.classList.contains('is-open')) closeContactModal(); });
+  cmBox.addEventListener('keydown', function(e) {
+    trapTab(e, cmBox);
+    // The fields are not inside a <form>, so Enter in a text field sends it here.
+    if (e.key === 'Enter' && e.target.matches('input[type="text"], input[type="email"]')) {
+      e.preventDefault();
+      e.target.closest('.cm-form-inner').querySelector('[data-cm-submit]').click();
+    }
+  });
 
   // Wire data-contact-modal triggers (including Get Started nav CTA)
   document.addEventListener('click', function(e) {
@@ -938,10 +1047,16 @@
       var email = emailInput ? emailInput.value.trim() : '';
       var message = messageInput ? messageInput.value.trim() : '';
 
-      // Basic validation
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        statusEl.textContent = 'Please enter a valid email address.';
+      // Validation: the fields marked required
+      var badName = !name;
+      var badEmail = !isValidEmail(email);
+      nameInput.setAttribute('aria-invalid', badName ? 'true' : 'false');
+      emailInput.setAttribute('aria-invalid', badEmail ? 'true' : 'false');
+      if (badName || badEmail) {
+        statusEl.textContent = badName && badEmail ? 'Please enter your name and a valid email address.'
+          : badName ? 'Please enter your name.' : 'Please enter a valid email address.';
         statusEl.className = 'cm-status is-error';
+        (badName ? nameInput : emailInput).focus();
         return;
       }
 

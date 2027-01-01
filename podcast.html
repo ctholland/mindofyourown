@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Podcast — Mind Of Your Own®</title>
+<link rel="canonical" href="https://mindofyourown.com/podcast.html">
+<link rel="icon" href="/favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mindofyourown.com/podcast.html">
+<meta property="og:title" content="Podcast — Mind Of Your Own®">
+<meta property="og:description" content="A place for ideas still being worked through — identity, language, AI, systems, influence, authorship, and whatever connects them.">
+<meta property="og:site_name" content="Mind Of Your Own">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://mindofyourown.com/images/moyo-OG.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mind Of Your Own">
 <meta name="description" content="A place for ideas still being worked through — identity, language, AI, systems, influence, authorship, and whatever connects them.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -78,8 +91,8 @@
   .ep-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: #fff; margin: 0 0 8px; line-height: 1.32; }
   .ep-card p { font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.5); margin: 0 0 14px; }
   .ep-card-foot { display: flex; justify-content: space-between; align-items: center; }
-  .ep-card-date { font-family: var(--font-label); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.32); }
-  .ep-card-links a { font-family: var(--font-label); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; margin-left: 14px; color: var(--blue); }
+  .ep-card-date { font-family: var(--font-label); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+  .ep-card-links a { font-family: var(--font-label); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; margin-left: 14px; color: #6f8ded; }
 
   /* Lane accent utility classes */
   .lane-core .thumb-series, .lane-core .ep-card-cat, .lane-core .ep-cat { color: var(--teal); }
@@ -102,10 +115,10 @@
   }
 
   /* ── UPCOMING (small, secondary) ── */
-  .upcoming { padding: 56px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .upcoming { scroll-margin-top: 90px; padding: 56px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
   .upcoming-inner { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .upcoming h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 10px 0 0; }
-  .upcoming p { font-size: 13.5px; color: rgba(255,255,255,0.5); max-width: 480px; margin: 10px 0 0; line-height: 1.6; }
+  .upcoming p { font-size: 13.5px; color: rgba(255,255,255,0.65); max-width: 480px; margin: 10px 0 0; line-height: 1.6; }
 
   /* ── SIGNUP ── */
   .notify { padding: 90px 0; text-align: center; position: relative; }
@@ -133,6 +146,7 @@
 </style>
 </head>
 <body>
+<main id="main">
 
   <!-- HERO — compact, no full-screen -->
   <section class="hero dotgrid">
@@ -180,7 +194,7 @@
   <!-- LATEST EPISODES -->
   <section class="latest" id="latest">
     <div class="wrap">
-      <p class="label">Latest Episodes</p>
+      <h2 class="label" style="margin-top:0;">First Episodes</h2>
       <div class="latest-grid">
 
         <div class="ep-card lane-core">
@@ -311,13 +325,13 @@
   </section>
 
   <!-- UPCOMING — small, secondary -->
-  <section class="upcoming">
+  <section class="upcoming" id="interviews">
     <div class="wrap upcoming-inner">
       <div>
-        <p class="label">In Development</p>
-        <h2>More episodes are in the pipeline.</h2>
+        <p class="label">The Interviews &middot; In Development</p>
+        <h2>Conversations that matter.</h2>
       </div>
-      <p>Conversations with researchers, historians, psychologists, and technologists join the solo episodes once the first run is out.</p>
+      <p>Thought leaders in AI, entertainment, politics, and culture. Conversations with researchers, historians, psychologists, and technologists join the solo episodes once the first run is out.</p>
     </div>
   </section>
 
@@ -327,11 +341,13 @@
       <div class="notify-inner">
         <p class="label" style="display:block;">Stay in the loop</p>
         <h2>Get the next episode.</h2>
-        <p>No newsletter saturation. One message when it&rsquo;s ready.</p>
-        <a href="#" class="btn-fill" data-contact-modal="general">Notify Me &rarr;</a>
+        <p>Join the Mind Of Your Own&reg; list and I&rsquo;ll let you know when it&rsquo;s ready. Unsubscribe anytime.</p>
+        <a href="#newsletter" class="btn-fill" data-newsletter-modal>Notify Me &rarr;</a>
       </div>
     </div>
   </section>
+
+</main>
 
   <script src="nav.js"></script>
 
